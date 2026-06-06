@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boredom Buster 9000™ — ULTRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bubblegum+Sans&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff4fa3;--purple:#7b2ff7;--yellow:#ffd23f;--cyan:#22d3ee;
+    --lime:#a3e635;--orange:#ff7a45;--red:#ff2e63;--ink:#1a103d;--paper:#fff7ec;
+    --shadow:6px 6px 0 var(--ink);--shadow-sm:4px 4px 0 var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+    background:
+      radial-gradient(circle at 15% 20%,#ffd23f55 0,transparent 30%),
+      radial-gradient(circle at 85% 15%,#22d3ee55 0,transparent 30%),
+      radial-gradient(circle at 75% 85%,#ff4fa355 0,transparent 35%),
+      radial-gradient(circle at 20% 80%,#a3e63555 0,transparent 30%),
+      linear-gradient(135deg,#ffe4f0 0%,#e0f7ff 50%,#fff4d6 100%);
+    background-attachment:fixed;
+  }
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:50px 16px 90px;transition:transform .5s}
+  .wrap.flipped{transform:rotate(180deg)}
+
+  header{text-align:center;margin-bottom:18px}
+  h1{font-family:'Bungee',cursive;font-size:clamp(1.7rem,6.5vw,3.3rem);line-height:.95;color:var(--pink);text-shadow:3px 3px 0 var(--yellow),6px 6px 0 var(--ink);transform:rotate(-2deg);letter-spacing:1px}
+  h1 .nine{color:var(--cyan)}
+  .tagline{font-family:'Bubblegum Sans',cursive;font-size:clamp(.95rem,3.5vw,1.2rem);color:var(--purple);margin-top:8px;transition:transform .2s}
+
+  .stats-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px}
+  @media(min-width:640px){.stats-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:920px){.stats-grid{grid-template-columns:1.6fr 1fr 1fr}}
+  .card{background:var(--paper);border:4px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .card .streak-num{margin:6px 0}
+  .level-card{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:16px;position:relative;overflow:hidden}
+  .level-card::after{content:"✨";position:absolute;top:-6px;right:8px;font-size:4.5rem;opacity:.16}
+  .rank-emoji{font-size:2.4rem;line-height:1;display:inline-block;animation:wiggle 3s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .level-num{font-family:'Bungee',cursive;font-size:.8rem;letter-spacing:1px;opacity:.9}
+  .rank-title{font-family:'Bubblegum Sans',cursive;font-size:1.3rem;line-height:1.05;margin:2px 0}
+  .wallet{font-weight:700;font-size:.9rem}
+  .mult-tag{display:inline-block;margin-top:6px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:1px 9px;font-weight:700;font-size:.78rem}
+  .bar-label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:5px;font-size:.85rem}
+  .bar{height:20px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+  .bar .fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.34,1.56,.64,1);background-size:34px 34px;background-image:linear-gradient(45deg,#ffffff55 25%,transparent 25%,transparent 50%,#ffffff55 50%,#ffffff55 75%,transparent 75%);animation:stripes 1s linear infinite}
+  @keyframes stripes{from{background-position:0 0}to{background-position:34px 0}}
+  .fill.lvl{background-color:#fff}.fill.daily{background-color:var(--lime)}.fill.shame{background-color:var(--red)}
+  .mhead{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+  .mhead .ic{font-size:1.5rem}.mhead h2{font-family:'Bubblegum Sans',cursive;font-size:1.15rem}
+  .streak-num{font-family:'Bungee',cursive;font-size:2rem;color:var(--orange);line-height:1}
+  .sub{font-size:.78rem;color:#6b5b8a;font-weight:500;margin-top:5px}
+
+  .boost-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .boost{background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:.85rem;display:flex;align-items:center;gap:6px}
+  .boost.coffee{background:#7a4a1f}.boost.gravity{background:var(--purple)}
+
+  .section{margin-bottom:24px}
+  .section-head{font-family:'Bungee',cursive;font-size:clamp(1.05rem,4vw,1.35rem);color:var(--ink);margin-bottom:3px;transform:rotate(-1deg)}
+  .section-desc{font-size:.83rem;color:#6b5b8a;font-weight:500;margin-bottom:13px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{font-family:'Fredoka',sans-serif;font-weight:600;cursor:pointer;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:7px 14px;border-radius:99px;font-size:.85rem;box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+  .chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .chip:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+  .chip.active{background:var(--yellow)}
+  .chip.active[data-f="easy"]{background:var(--lime)}
+  .chip.active[data-f="normal"]{background:var(--cyan)}
+  .chip.active[data-f="hard"]{background:var(--pink);color:#fff}
+  .task-list{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.task-list{grid-template-columns:1fr 1fr}}
+  @media(min-width:980px){.task-list{grid-template-columns:1fr 1fr 1fr}}
+  .badges-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .diff{font-family:'Bubblegum Sans',cursive;font-size:.72rem;padding:2px 10px;border-radius:99px;border:2px solid var(--ink);font-weight:700}
+  .diff.easy{background:var(--lime)}.diff.normal{background:var(--cyan)}.diff.hard{background:var(--pink);color:#fff}
+
+  /* MYSTERY */
+  .surprise-box{background:linear-gradient(135deg,var(--cyan),var(--purple));border:4px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:20px;text-align:center;color:#fff}
+  .surprise-btn{font-family:'Bungee',cursive;font-size:clamp(1rem,4vw,1.4rem);cursor:pointer;border:4px solid var(--ink);background:var(--yellow);color:var(--ink);padding:13px 24px;border-radius:99px;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s}
+  .surprise-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .surprise-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .mystery-reveal{margin-top:16px;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:14px;padding:14px;display:none;animation:popIn .4s cubic-bezier(.34,1.56,.64,1)}
+  .mystery-reveal.show{display:block}
+  .mystery-reveal .mt-emoji{font-size:2.4rem}
+  .mystery-reveal .mt-text{font-size:1.05rem;font-weight:600;margin:8px 0}
+  .mini-actions{display:flex;gap:10px;margin-top:12px}
+
+  /* REROLL POOL */
+  .reroll-pool{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:4px solid var(--ink);border-radius:16px;box-shadow:var(--shadow-sm);padding:12px 16px;margin-bottom:14px}
+  .reroll-pool .label{font-family:'Bubblegum Sans',cursive;font-size:1.1rem}
+  .dots{display:flex;gap:5px}
+  .dot{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:#fff}
+  .dot.full{background:var(--purple)}
+  .recharge{font-weight:700;color:var(--red);font-size:.9rem}
+
+  .task-cols{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.task-cols{grid-template-columns:1fr 1fr 1fr}}
+  .col-head{font-family:'Bubblegum Sans',cursive;font-size:1.15rem;padding:5px 12px;border:3px solid var(--ink);border-radius:99px;display:inline-block;margin-bottom:10px;box-shadow:2px 2px 0 var(--ink)}
+  .col-head.easy{background:var(--lime)}.col-head.normal{background:var(--cyan)}.col-head.hard{background:var(--pink);color:#fff}
+  .col-list{display:flex;flex-direction:column;gap:12px}
+  .task{background:#fff;border:4px solid var(--ink);border-radius:16px;padding:13px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;animation:popIn .4s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes popIn{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .task.leaving{animation:popOut .3s ease forwards}
+  @keyframes popOut{to{opacity:0;transform:scale(.8) rotate(-4deg);filter:blur(2px)}}
+  .task-top{display:flex;gap:10px;align-items:flex-start}
+  .task-emoji{font-size:1.9rem;line-height:1}
+  .task-text{font-size:.95rem;font-weight:500;line-height:1.28;flex:1}
+  .xp-tag{font-weight:700;font-size:.78rem;background:var(--yellow);border:2px solid var(--ink);padding:2px 10px;border-radius:99px;align-self:flex-start}
+  .task-actions{display:flex;gap:8px}
+  .btn{flex:1;font-family:'Fredoka',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;border:3px solid var(--ink);border-radius:11px;padding:8px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  .btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+  .btn.complete{background:var(--lime)}.btn.reroll{background:#fff}.btn.claim{background:var(--lime)}.btn.chicken{background:#fff}
+  .btn:disabled{background:#e9e2f5;color:#9b8bbf;cursor:not-allowed;box-shadow:1px 1px 0 #b3a6cf;transform:none}
+
+  /* CASINO */
+  .casino{background:linear-gradient(135deg,var(--ink),#3a2a6e);color:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:20px;text-align:center}
+  .wheel{font-size:3.2rem;margin:6px 0;transition:transform .1s}
+  .wheel.spin{animation:spin .6s linear}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bet-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .bet{font-family:'Bubblegum Sans',cursive;font-size:1rem;cursor:pointer;border:3px solid #fff;background:transparent;color:#fff;padding:8px 16px;border-radius:99px;transition:transform .1s,background .1s}
+  .bet:hover{background:#ffffff22}.bet:active{transform:scale(.95)}
+
+  /* SHOP */
+  .shop-grid{display:grid;grid-template-columns:1fr;gap:13px}
+  @media(min-width:560px){.shop-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:880px){.shop-grid{grid-template-columns:1fr 1fr 1fr}}
+  .shop-item{background:#fff;border:4px solid var(--ink);border-radius:15px;padding:13px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:7px}
+  .shop-item.special{background:linear-gradient(135deg,#fff,#fff0f7)}
+  .si-emoji{font-size:2rem}.si-name{font-family:'Bubblegum Sans',cursive;font-size:1.1rem;line-height:1}
+  .si-desc{font-size:.8rem;color:#5b4b7a;flex:1}
+  .si-cost{font-weight:700;font-size:.82rem;background:var(--yellow);border:2px solid var(--ink);padding:2px 10px;border-radius:99px;align-self:flex-start}
+  .buy-btn{font-family:'Fredoka';font-weight:700;cursor:pointer;border:3px solid var(--ink);border-radius:11px;padding:8px;box-shadow:2px 2px 0 var(--ink);background:var(--cyan);transition:transform .1s,box-shadow .1s;font-size:.85rem}
+  .buy-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .buy-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+  .buy-btn.owned{background:var(--lime);cursor:default}
+  .buy-btn.poor{background:#e9e2f5;color:#9b8bbf;cursor:not-allowed}
+  .buy-btn.action{background:var(--orange)}
+  .buy-btn.cool{background:#e9e2f5;color:#9b8bbf;cursor:not-allowed}
+  .inv-grid{display:flex;flex-wrap:wrap;gap:9px}
+  .inv-item{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:7px 11px;box-shadow:2px 2px 0 var(--ink);display:flex;align-items:center;gap:7px;font-weight:600;font-size:.88rem}
+  .inv-item .ie{font-size:1.3rem}
+  .empty-note{color:#6b5b8a;font-weight:500;font-size:.88rem}
+
+  /* PRESTIGE */
+  .prestige{background:repeating-linear-gradient(45deg,#1a103d 0 16px,#2a1a5e 16px 32px);color:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:20px;text-align:center}
+  .nuke-btn{font-family:'Bungee',cursive;font-size:1.1rem;cursor:pointer;border:4px solid #fff;background:var(--red);color:#fff;padding:12px 24px;border-radius:14px;box-shadow:4px 4px 0 #0008;animation:panicFlash .8s steps(1) infinite;margin-top:8px}
+  @keyframes panicFlash{0%{background:var(--red)}50%{background:#ff8a00}}
+  .nuke-btn:active{transform:translateY(3px)}
+
+  /* BADGES */
+  .badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px}
+  .badge{border:3px solid var(--ink);border-radius:13px;padding:11px;text-align:center;box-shadow:2px 2px 0 var(--ink);background:#fff}
+  .badge.locked{background:#efe9f7;opacity:.65;filter:grayscale(.6)}
+  .badge.trophy{background:linear-gradient(135deg,var(--yellow),var(--orange))}
+  .badge .b-emoji{font-size:1.8rem;display:block}
+  .badge .b-name{font-family:'Bubblegum Sans',cursive;font-size:.95rem;margin-top:3px}
+  .badge .b-desc{font-size:.72rem;color:#5b4b7a;margin-top:2px}
+
+  .footer{text-align:center;margin-top:24px}
+  .reset{background:none;border:none;color:#9b8bbf;font-family:'Fredoka';font-weight:600;font-size:.84rem;cursor:pointer;text-decoration:underline dotted;padding:6px}
+  .reset:hover{color:var(--pink)}
+  .smallprint{font-size:.71rem;color:#b3a6cf;margin-top:8px}
+
+  .xp-pop{position:fixed;z-index:400;font-family:'Bungee',cursive;font-size:1.4rem;text-shadow:2px 2px 0 #fff;pointer-events:none;animation:xpRise 1.1s ease-out forwards}
+  .xp-pop.gain{color:var(--purple)}.xp-pop.loss{color:var(--red)}
+  @keyframes xpRise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:translateY(-12px) scale(1.2)}100%{opacity:0;transform:translateY(-90px) scale(1)}}
+
+  .overlay{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(26,16,61,.6);backdrop-filter:blur(4px);padding:16px}
+  .overlay.show{display:flex;animation:fadeIn .25s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{background:var(--paper);border:5px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);padding:24px 20px;max-width:480px;width:100%;text-align:center;animation:bounceIn .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes bounceIn{from{transform:scale(.6) rotate(-5deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .modal .mega-emoji{font-size:3.6rem;display:block;animation:wiggle 1.2s ease-in-out infinite}
+  .modal h2{font-family:'Bungee',cursive;font-size:1.3rem;color:var(--pink);margin:8px 0;line-height:1.05}
+  .modal p{font-size:.98rem;font-weight:500;margin-bottom:6px}
+  .modal .reveal{font-family:'Bubblegum Sans',cursive;font-size:1.4rem;color:var(--purple);margin:8px 0}
+  .close-btn{margin-top:14px;font-family:'Bubblegum Sans',cursive;font-size:1.05rem;cursor:pointer;border:4px solid var(--ink);background:var(--yellow);color:var(--ink);padding:9px 22px;border-radius:99px;box-shadow:var(--shadow-sm);transition:transform .1s,box-shadow .1s}
+  .close-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .close-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .modal-actions{display:flex;gap:10px;margin-top:12px}.modal-actions .close-btn{flex:1;margin-top:0}
+  .celebrate{background:linear-gradient(135deg,#fff7ec,#ffe9f5)}.celebrate h2{color:var(--purple)}
+
+  /* CHESS */
+  .chess-status{font-weight:700;font-size:1rem;margin:8px 0;min-height:1.2em;font-family:'Bubblegum Sans',cursive;color:var(--purple)}
+  #board{display:grid;grid-template-columns:repeat(8,clamp(33px,9.5vw,46px));grid-template-rows:repeat(8,clamp(33px,9.5vw,46px));margin:10px auto;border:5px solid #5a3d1c;border-radius:8px;overflow:hidden;width:max-content;background:#5a3d1c;box-shadow:0 8px 0 #00000044,inset 0 0 0 3px #00000022,var(--shadow)}
+  #board.in{animation:boardIn .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes boardIn{from{opacity:0;transform:scale(.9) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  .sq{display:flex;align-items:center;justify-content:center;font-size:clamp(22px,6.5vw,30px);cursor:pointer;line-height:1;user-select:none;position:relative;transition:background .15s}
+  .sq.light{background:linear-gradient(135deg,#faf0d6,#ecdcba)}
+  .sq.dark{background:linear-gradient(135deg,#d2ad73,#bb9156)}
+  .sq span{transition:transform .15s;will-change:transform}
+  .sq:hover span{transform:scale(1.14) translateY(-2px)}
+  .sq.sel{background:#ffe06a !important;animation:selPulse .9s ease-in-out infinite}
+  @keyframes selPulse{0%,100%{box-shadow:inset 0 0 0 0 var(--pink)}50%{box-shadow:inset 0 0 0 4px var(--pink)}}
+  .sq.from{background:#ffe9a8 !important}
+  .sq.to{background:#ffd23f !important}
+  .sq.move::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32%;height:32%;border-radius:50%;background:#22d3eecc;box-shadow:0 0 8px #22d3ee;animation:dotPulse 1s ease-in-out infinite}
+  .sq.move.cap::after{width:82%;height:82%;background:transparent;border:4px solid var(--red);box-shadow:0 0 8px var(--red)}
+  @keyframes dotPulse{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+  .sq span.pop{animation:piecePop .3s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes piecePop{from{transform:scale(.3) rotate(-12deg)}to{transform:scale(1) rotate(0)}}
+  .sq.flash{animation:capFlash .45s}@keyframes capFlash{0%{background:var(--red) !important}60%{background:#ff8a00 !important}}
+  .sq .wp{color:#fff;text-shadow:0 0 3px #000,1px 1px 0 #000,-1px -1px 0 #000}
+  .sq .bp{color:#1a1a1a;text-shadow:0 0 2px #fff6}
+  /* GOLD MODE (coffee active) */
+  body.gold-mode{background:radial-gradient(circle at 28% 18%,#fff6b0 0,transparent 42%),radial-gradient(circle at 82% 72%,#ffd700aa 0,transparent 48%),linear-gradient(135deg,#fff1b0,#ffd23f 50%,#f4b63a) !important;background-attachment:fixed}
+  #goldFx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;display:none}
+  body.gold-mode #goldFx{display:block}
+  .gold-float{position:absolute;bottom:-50px;font-size:1.9rem;animation:goldRise linear infinite;filter:drop-shadow(0 0 7px gold)}
+  @keyframes goldRise{0%{transform:translateY(0) rotate(0);opacity:0}8%{opacity:1}100%{transform:translateY(-118vh) rotate(380deg);opacity:0}}
+  /* PET ROCK ANECDOTE */
+  #rockBubble{position:fixed;left:16px;bottom:16px;max-width:300px;background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px 14px 58px;z-index:320;opacity:0;transform:translateY(40px) scale(.96);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .85s ease;pointer-events:none}
+  #rockBubble.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+  #rockBubble .rock-emoji{position:absolute;left:12px;top:13px;font-size:2.1rem;animation:wiggle 3s ease-in-out infinite}
+  #rockBubble .rock-title{font-family:'Bubblegum Sans',cursive;font-size:.95rem;color:var(--purple)}
+  #rockBubble .rock-text{font-size:.86rem;font-weight:500;margin-top:4px;line-height:1.32}
+  #rockBubble .rock-x{position:absolute;right:8px;top:5px;cursor:pointer;border:none;background:none;font-size:1rem;color:#9b8bbf;font-weight:700;line-height:1}
+  #rockBubble .rock-x:hover{color:var(--pink)}
+  /* ROULETTE */
+  .roulette{display:flex;justify-content:center;margin:12px 0 6px}
+  .wheel-wrap{position:relative;width:210px;height:210px}
+  .pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);color:#ffd23f;font-size:1.9rem;z-index:3;filter:drop-shadow(0 2px 0 #000)}
+  .rwheel{width:210px;height:210px;border-radius:50%;border:6px solid var(--ink);box-shadow:0 7px 0 #0006,inset 0 0 0 5px #ffffff22;transition:transform 3.6s cubic-bezier(.16,.66,.18,1)}
+  .wheel-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;background:var(--paper);border:4px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;z-index:2}
+  .color-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .colorbet{font-family:'Bubblegum Sans',cursive;font-size:.95rem;cursor:pointer;border:3px solid #fff;background:#ffffff14;color:#fff;padding:7px 14px;border-radius:99px;transition:transform .1s}
+  .colorbet:active{transform:scale(.95)}
+  .colorbet.sel[data-color="red"]{background:#e63950;border-color:#fff}
+  .colorbet.sel[data-color="black"]{background:#111;border-color:#fff}
+  .colorbet.sel[data-color="lime"]{background:var(--lime);color:var(--ink);border-color:#fff}
+  .bet.sel{background:#fff;color:var(--ink)}
+  .amount-line{font-weight:600;font-size:.9rem;margin-top:10px}
+  .amount-line span{color:#ffd23f}
+  .spin-btn{font-family:'Bungee',cursive;font-size:1.15rem;cursor:pointer;border:4px solid #fff;background:var(--yellow);color:var(--ink);padding:11px 30px;border-radius:99px;margin-top:10px;box-shadow:3px 3px 0 #0006;transition:transform .1s}
+  .spin-btn:hover{transform:translate(-1px,-1px)}.spin-btn:active{transform:translate(2px,3px);box-shadow:0 0 0 #0006}
+  .spin-btn:disabled{opacity:.5;cursor:not-allowed}
+  .confetti{position:fixed;top:-20px;z-index:350;width:12px;height:12px;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+  .lang-wrap{position:fixed;top:12px;right:12px;z-index:500}
+  .lang-btn{font-family:'Fredoka';font-weight:600;cursor:pointer;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:6px 12px;border-radius:99px;box-shadow:2px 2px 0 var(--ink);font-size:.8rem;display:flex;align-items:center;gap:6px}
+  .lang-btn .caret{font-size:.6rem;transition:transform .2s}.lang-btn.open .caret{transform:rotate(180deg)}
+  .lang-menu{position:absolute;top:calc(100% + 6px);right:0;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:5px;display:none;flex-direction:column;gap:3px;min-width:168px}
+  .lang-menu.show{display:flex}
+  .lang-opt{font-family:'Fredoka';font-weight:600;text-align:left;cursor:pointer;border:2px solid transparent;background:none;color:var(--ink);padding:8px 11px;border-radius:10px;font-size:.9rem}
+  .lang-opt:hover{background:#fff}.lang-opt.active{background:var(--yellow);border-color:var(--ink)}
+  @media(max-width:520px){.lang-btn{font-size:.72rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+  <div id="goldFx"></div>
+  <div class="lang-wrap" id="langWrap">
+    <button class="lang-btn" id="langBtn"><span id="langCurrent">🇬🇧 English</span><span class="caret">▾</span></button>
+    <div class="lang-menu" id="langMenu"></div>
+  </div>
+  <div class="wrap" id="dash">
+    <header>
+      <h1>BOREDOM BUSTER <span class="nine">9000</span>™</h1>
+      <p class="tagline" id="tagline">Loading questionable life choices...</p>
+    </header>
+
+    <div class="stats-grid">
+      <div class="level-card">
+        <span class="rank-emoji" id="rankEmoji">🥔</span>
+        <div class="level-num" id="levelNum">LEVEL 1</div>
+        <div class="rank-title" id="rankTitle">Boredom Potato</div>
+        <div class="wallet" id="wallet">0 XP to spend</div>
+        <span class="mult-tag" id="multTag">XP ×1.0</span>
+        <div style="margin-top:10px">
+          <div class="bar-label" style="color:#fff"><span id="t_nextLevel">Next level</span><span id="lvlBarText">0/1000</span></div>
+          <div class="bar"><div class="fill lvl" id="lvlFill" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mhead"><span class="ic">🎯</span><h2 id="t_dailyGoal">Daily Goal</h2></div>
+        <div class="bar-label"><span id="dailyBarText">0/750 XP</span><span id="dailyPct">0%</span></div>
+        <div class="bar"><div class="fill daily" id="dailyFill" style="width:0%"></div></div>
+        <p class="sub" id="dailySub"></p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="mhead" style="justify-content:center"><span class="ic">🔥</span><h2 id="t_streak">Streak</h2></div>
+        <div class="streak-num" id="streakNum">0</div>
+        <div class="sub" id="streakSub">days in a row.</div>
+      </div>
+    </div>
+
+    <div class="boost-bar" id="boostBar"></div>
+
+    <!-- MYSTERY -->
+    <div class="section">
+      <div class="surprise-box">
+        <div class="section-head" style="color:#fff" id="t_mysTitle">🎁 Mystery Box</div>
+        <div style="opacity:.95;font-weight:600;margin-bottom:12px;font-size:.88rem" id="t_mysDesc">A hidden vault of pure chaos.</div>
+        <button class="surprise-btn" id="surpriseBtn">🎲 SURPRISE ME!</button>
+        <div class="mystery-reveal" id="mysteryReveal">
+          <div class="mt-emoji" id="mtEmoji">❓</div>
+          <div class="mt-text" id="mtText"></div>
+          <span class="xp-tag" id="mtXp">+0 XP</span>
+          <div class="mini-actions">
+            <button class="btn claim" id="mtClaim">✅ I did it!</button>
+            <button class="btn chicken" id="mtChicken">🐔 Chicken out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="section">
+      <div class="section-head" id="t_taskTitle">📋 The Task Menu</div>
+      <div class="section-desc" id="t_taskDesc">Filter by difficulty or see them all.</div>
+      <div class="reroll-pool">
+        <span class="label" id="t_rerolls">🎲 Rerolls</span>
+        <span class="dots" id="rerollDots"></span>
+        <span id="rerollStatus" class="sub" style="margin:0"></span>
+      </div>
+      <div class="filters">
+        <button class="chip active" data-f="all">😵 All</button>
+        <button class="chip" data-f="easy">🟢 Easy · 100</button>
+        <button class="chip" data-f="normal">🔵 Normal · 250</button>
+        <button class="chip" data-f="hard">🔴 Hard · 500</button>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+    <!-- CASINO -->
+    <div class="section">
+      <div class="casino">
+        <div class="section-head" style="color:#fff" id="t_casTitle">🎰 Roulette of Regret</div>
+        <div style="opacity:.9;font-weight:600;font-size:.86rem" id="t_casDesc">Pick a color, pick your stake, spin the wheel.</div>
+        <div class="roulette"><div class="wheel-wrap">
+          <div class="pointer">▼</div>
+          <div id="rouletteWheel" class="rwheel"></div>
+          <div class="wheel-hub">🎯</div>
+        </div></div>
+        <div class="color-row">
+          <button class="colorbet" data-color="red">🔴 Red ×2</button>
+          <button class="colorbet" data-color="black">⚫ Black ×2</button>
+          <button class="colorbet" data-color="lime">💚 Lime ×5</button>
+        </div>
+        <div class="bet-row">
+          <button class="bet sel" data-bet="100">100</button>
+          <button class="bet" data-bet="500">500</button>
+          <button class="bet" data-bet="1000">1000</button>
+          <button class="bet" data-bet="all">ALL</button>
+        </div>
+        <div class="amount-line" id="amountLine">Betting 100 XP on — pick a color —</div>
+        <button class="spin-btn" id="spinBtn">🎡 SPIN</button>
+        <p class="sub" id="casinoMsg" style="color:#ffd23f;min-height:1.1em"></p>
+      </div>
+    </div>
+
+    <!-- SHOP -->
+    <div class="section">
+      <div class="section-head" id="t_shopTitle">🛒 The Trash Shop</div>
+      <div class="section-desc" id="t_shopDesc">Spend hard-earned XP on garbage.</div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="section">
+      <div class="section-head" id="t_invTitle">🎒 Your Hoard</div>
+      <div class="inv-grid" id="invGrid"></div>
+    </div>
+
+    <!-- PRESTIGE -->
+    <div class="section" id="prestigeSection" style="display:none">
+      <div class="prestige">
+        <div class="section-head" style="color:#fff" id="t_presTitle">☢️ THE PRESTIGE</div>
+        <div style="opacity:.95;font-weight:600;font-size:.88rem;margin-bottom:6px" id="t_presDesc">You unlocked KABOOM.</div>
+        <button class="nuke-btn" id="nukeBtn">☢️ KABOOM ☢️</button>
+      </div>
+    </div>
+
+    <!-- BADGES -->
+    <div class="section">
+      <div class="section-head" id="t_badgesTitle">🏅 The Achievement Shelf</div>
+      <div class="section-desc" id="t_badgesDesc">Unlocked automatically by doing oddly specific things.</div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+
+    <div class="footer">
+      <button class="reset" id="resetBtn">🗑️ Reset everything (full wipe)</button>
+      <p class="smallprint" id="t_smallprint">Everything saves in your browser.</p>
+    </div>
+  </div>
+
+  <!-- MODALS (outside .wrap so gravity flip never affects them) -->
+  <div class="overlay" id="levelOverlay"><div class="modal">
+    <span class="mega-emoji" id="luEmoji">🎉</span><h2 id="t_luTitle">LEVEL UP!</h2><p id="t_luAscend">You have ascended to</p>
+    <div class="reveal" id="luRank"></div><p id="luFlavor"></p><button class="close-btn" id="luClose">Heck yeah 😎</button>
+  </div></div>
+  <div class="overlay" id="celebOverlay"><div class="modal celebrate">
+    <span class="mega-emoji">🏆</span><h2 id="t_celebTitle">YOU DID IT!</h2><p id="t_celebMain">You are officially <strong>cured of the boredom virus</strong> today!</p>
+    <p id="t_celebSub">Symptoms: smugness and zero plans for tomorrow.</p><button class="close-btn" id="celebClose">Bask in glory ✨</button>
+  </div></div>
+  <div class="overlay" id="badgeOverlay"><div class="modal">
+    <span class="mega-emoji" id="buEmoji">🏅</span><h2 id="t_buTitle">BADGE UNLOCKED!</h2>
+    <div class="reveal" id="buName"></div><p id="buDesc"></p><button class="close-btn" id="buClose">Collect it 🤩</button>
+  </div></div>
+  <div class="overlay" id="chessOverlay"><div class="modal" style="max-width:520px">
+    <h2 style="color:var(--ink)">♟️ CHESSOPHOBIA ♟️</h2>
+    <p style="font-size:.85rem" id="t_chessIntro">Capture the enemy king to win 1000 XP.</p>
+    <div class="chess-status" id="chessStatus">Your move.</div>
+    <div id="board"></div>
+    <div class="modal-actions"><button class="close-btn" id="chessResign" style="background:#fff;flex:1">Resign 🏳️</button></div>
+  </div></div>
+
+  <div id="rockBubble"><button class="rock-x" id="rockX">✕</button><span class="rock-emoji">🪨</span><div class="rock-title" id="t_rockTitle">Pet Rock™ has thoughts:</div><div class="rock-text" id="rockText"></div></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===================== I18N ===================== */
+  const I18N={"en": {"taglines": ["Professionally curing 'meh' since right now.", "Doing nothing is a crime. We are the police.", "Side effects include suspicious fun.", "100% organic, free-range, artisanal nonsense."], "completeQuips": ["Magnificent. Truly.", "Chef's kiss.", "Bold. Chaotic. Iconic.", "Peak human achievement.", "Nailed it (probably)."], "rerollQuips": ["Too spicy? Fine, coward. 🎲", "Rerolling destiny...", "Picky, picky.", "A new horror approaches."], "ranks": [["Boredom Potato", "A noble starch, doing nothing."], ["Semi-Conscious Sloth", "Society can almost tolerate you."], ["Productive Human", "You stood up. Voluntarily. Wow."], ["Chaos Goblin", "Mischief: dangerously high."], ["Certified Vibe Curator", "The boredom fears you."], ["Mildly Impressive Legend", "Someone is slightly proud."], ["Boredom Slayer Supreme", "Boredom filed a restraining order."], ["Living Meme of Productivity", "Too cool to be bored."]], "tasks": {"easy": ["Stare at a wall until it gets uncomfortable. Then a little longer.", "Balance a spoon on your nose for 30 seconds. Declare yourself an Olympian.", "Give a passionate 60-second award speech to a houseplant.", "Drink a glass of water like a dramatic actor in a luxury commercial.", "Text a friend just the word 'Egg' and refuse to elaborate.", "Narrate your life like a soft-spoken nature documentary for 2 minutes.", "Walk to the kitchen, forget why, walk back. Achievement unlocked.", "Do your best villain laugh and hold it until you run out of breath.", "Move around your home exclusively in slow motion for 2 minutes.", "Give every door in your home a rating out of 10. Tell them gently.", "Slow-clap for yourself for successfully standing up.", "Practice your 'shocked gasp' face in the mirror until it's award-worthy.", "Whisper 'you've got this' to the next object you touch. Mean it.", "Eat a snack while keeping intense eye contact with a photo."], "normal": ["Learn to juggle exactly two objects for 5 full minutes.", "Draw a terrible portrait of a celebrity from memory. Sign it proudly.", "Balance on one foot while reciting the alphabet backward.", "Clean your room, but only while doing a terrible British accent.", "Write a 3-sentence deep lore backstory for a random object.", "Invent a brand-new holiday: name, mascot, one weird tradition.", "Write a savage, passive-aggressive Yelp review for your fridge.", "Build the tallest free-standing tower from objects on your desk.", "Recite the alphabet in one breath. Now beat your own record.", "Write a tragic 4-line poem about the last thing you ate.", "Reorganize your phone's home screen into a rainbow gradient.", "Spin a pen around your thumb for 60 uninterrupted seconds.", "Do an impression of everyone in your household. Rate your accuracy.", "Memorize the first 8 digits of pi and recite them like sacred lyrics."], "hard": ["Do 50 jumping jacks while screaming compliments at yourself.", "Reorganize an entire shelf or drawer purely by color.", "Learn to say 'My hovercraft is full of eels' in three languages.", "Write a heartfelt one-page apology letter to a neglected houseplant.", "Do a 5-minute, fully-committed dance to a song you genuinely hate.", "Deep-clean a desk while narrating like a luxury renovation host.", "Learn a full viral dance and perform it start-to-finish, zero shame.", "Reorganize your wardrobe by the emotion each item makes you feel.", "Do 100 squats; on every 10th, shout a brand-new life goal.", "Build a blanket fort and hold a formal 'meeting' inside it.", "Plan a detailed 7-day fictional vacation to a country you can't locate.", "Write a one-page story where each sentence starts with the next letter.", "Film your own 'fitness influencer' workout video. Never publish it.", "Cook something using only ingredients starting with the same letter."]}, "mystery": ["The Ghostly Whisperer: Go to a window and whisper 'They know' to the outside world.", "The Floor is Lava: Get to the kitchen and back without your feet touching the floor.", "The Secret Agent: Keep a friend on the phone for 2 minutes without saying the letter 'E'.", "The Sock Sniper: Land 5 rolled-up socks into a basket from across the room.", "The Shower Superstar: Perform a full song into a hairbrush like a sold-out arena.", "The Cardboard Architect: Build something structurally sound from recycling.", "The Chicken Diplomat: Communicate using only clucking for 60 seconds.", "The Furniture Critic: Give a serious 1-minute TED talk on your least favorite chair.", "The Ice Negotiator: Stare down an ice cube and narrate its tragic demise.", "The Caped Crusader: Tie a towel cape and pose heroically in 5 rooms.", "The Wrong Number: Leave yourself a voicemail pretending to be your assistant.", "The Ringmaster: Introduce every object you pick up for 2 minutes like a circus act.", "The Living Statue: Hold a frozen pose for 90 seconds. No twitching.", "The Lost Explorer: Map your home as the first human to discover it.", "The Self-Coronation: Make a crown from household items and rule for 3 minutes."], "badges": {"first": ["First Steps", "Complete your very first task."], "cured": ["Boredom Cured", "Hit the 750 XP daily goal once."], "royalty": ["Boredom Royalty", "Hit the daily goal 5 days in a row."], "streak3": ["On Fire", "Reach a 3-day streak."], "legend": ["Absolute Legend", "Complete 3 Hard tasks in one day."], "couch": ["Couch Potato Champion", "Burn through all 4 rerolls."], "mystery": ["Mystery Magnet", "Complete 5 Mystery Box tasks."], "chicken": ["The Ultimate Chicken", "Chicken out of a Mystery task 10 times in a row."], "spender": ["Big Spender", "Buy your first item."], "impulse": ["Impulsive Buyer", "Buy 3 items in under a minute."], "caffeine": ["Caffeinated", "Buy the Golden Coffee Cup."], "briber": ["The Briber", "Use Bribe Money to refill your rerolls."], "down": ["Down Under", "Equip the Gravity Boots."], "chess": ["Grandmaster of Trash", "Defeat the easy bot in Chessophobia."], "gambler": ["Chronic Gambler", "Risk it on the Double-or-Nothing wheel 5 times."], "roller": ["High Roller", "Win a bet of 500 XP or more."], "broke": ["Rock Bottom", "Burn all the way down to 0 XP."], "hoard": ["XP Hoarder", "Earn 5,000 XP in total."], "kaboom": ["KABOOM", "Reach Level 3 and unlock the Prestige Nuke."]}, "shop": {"coffee": ["The Golden Coffee Cup", "Doubles ALL task XP for 5 minutes. Repurchasable."], "bribe": ["The Bribe Money", "Bribe the reroll gods: instantly refill your reroll pool to 4. Repurchasable."], "gravity": ["The Gravity Boots", "Flips the whole dashboard upside down until you unequip. Chaos."], "chess": ["Chessophobia", "Play chess vs a basic bot. Win = 1000 XP. 30-min cooldown."], "rock": ["Virtual Pet Rock", "Does literally nothing. A true bargain."], "sock": ["Single Lonely Sock", "Its partner is gone forever. Cherish it."], "cert": ["Participation Certificate", "Proof you were, technically, present."], "crown": ["Invisible Crown", "So exclusive nobody — including you — can see it."], "star": ["Digital Gold Star", "'Congrats on doing the bare minimum.'"]}, "ui": {"nextLevel": "Next level", "dailyGoal": "Daily Goal", "streak": "Streak", "daysRow": "days in a row.", "daysRowKeep": "days in a row. Don't break it.", "dailyCured": "✅ Cured for today!", "dailyToGo": "Only {n} XP to go.", "xpToSpend": "XP to spend", "multPrefix": "XP ×", "prestigeLabel": "Prestige {n}", "mysteryTitle": "🎁 Mystery Box", "mysteryDesc": "A hidden vault of pure chaos. Chicken out as many times as you want — no limits, no cooldown, no penalty.", "surprise": "🎲 SURPRISE ME!", "didIt": "✅ I did it!", "chickenOut": "🐔 Chicken out", "taskTitle": "📋 The Task Menu", "taskDesc": "Filter by difficulty or see them all. Complete one and a fresh task slides into its place.", "rerolls": "🎲 Rerolls", "leftSuffix": "{n}/4 left", "recharging": "Recharging: {t}", "fAll": "😵 All", "fEasy": "🟢 Easy · 100", "fNormal": "🔵 Normal · 250", "fHard": "🔴 Hard · 500", "done": "✅ Done", "reroll": "🎲 Reroll", "easyU": "EASY", "normalU": "NORMAL", "hardU": "HARD", "emptyTasks": "Nothing here right now.", "casinoTitle": "🎰 Double or Nothing", "casinoDesc": "Bet your XP. 50/50. Win and you double it, lose and... well. Pure adrenaline.", "bet": "Bet {n}", "betAll": "Bet IT ALL", "casinoSpin": "Spinning the wheel of fate...", "casinoWon": "🎉 WON {n} XP! The house weeps.", "casinoLost": "💀 Lost {n} XP. The wheel is cruel.", "casinoBroke": "You're broke. Even the wheel pities you.", "shopTitle": "🛒 The Trash Shop", "shopDesc": "Spend hard-earned XP on garbage and a few genuinely useful (chaotic) gadgets.", "buy": "Buy", "buyUse": "Buy & Use", "owned": "✓ Owned", "needMore": "Need {n} more", "play": "▶ Play", "equip": "Equip", "unequip": "Unequip", "cooldown": "Cooldown {n}m", "invTitle": "🎒 Your Hoard", "invEmpty": "Empty. Tragic. Go buy some garbage.", "prestigeTitle": "☢️ THE PRESTIGE", "prestigeDesc": "You unlocked KABOOM. Press the button to obliterate ALL your XP, levels & inventory — but gain a permanent +10% XP trophy that stacks forever.", "nuke": "☢️ KABOOM ☢️", "nukeConfirm": "☢️ KABOOM ☢️\nThis ERASES all XP, your level, and your entire inventory. You keep your badges and gain a PERMANENT +10% XP trophy that stacks. Detonate?", "nukeToast": "☢️ KABOOM! Reborn with +{n}% XP forever.", "badgesTitle": "🏅 The Achievement Shelf", "badgesDesc": "Unlocked automatically by doing oddly specific things.", "locked": "???", "trophyName": "Prestige Trophy ×{n}", "trophyDesc": "+{n}% XP forever.", "reset": "🗑️ Reset everything (full wipe)", "smallprint": "Everything saves in your browser: XP, level, streak, rerolls, shop, badges, prestige & boosts.", "resetConfirm": "Full wipe — XP, levels, streak, shop, badges, prestige. No undo. Continue?", "resetToast": "Reborn as a humble potato. 🥔", "boostCoffee": "☕ Double XP: {t}", "boostGravity": "🥾 Gravity Boots equipped (everything's upside down)", "luTitle": "LEVEL UP!", "luAscend": "You have ascended to", "luBtn": "Heck yeah 😎", "lvlShort": "LVL", "celebTitle": "YOU DID IT!", "celebMain": "You are officially <strong>cured of the boredom virus</strong> today!", "celebSub": "Symptoms: smugness and zero plans for tomorrow.", "celebBtn": "Bask in glory ✨", "buTitle": "BADGE UNLOCKED!", "buBtn": "Collect it 🤩", "chessIntro": "You're White. Capture the enemy king to win 1000 XP. Tap a piece, then a square.", "chessYourMove": "Your move. (White)", "chessThinking": "Bot is thinking...", "chessWin": "👑 You captured the king! +1000 XP", "chessLoss": "💀 The bot took your king. Cooldown started.", "chessResign": "Resign 🏳️", "chessYourMoveShort": "Your move.", "acquired": "🛍️ Acquired: {name}!", "notEnough": "Not enough XP. Go touch some chaos.", "coffeeToast": "☕ DOUBLE XP for 5 minutes! Go go go!", "bribeToast": "💵 Bribe accepted — reroll pool refilled to 4!", "chickenToast": "🐔 Bawk! Skipped. No penalty, just vibes.", "cooldownToast": "♟️ Chessophobia is on cooldown.", "langLabel": "Language", "casTitle": "🎰 Roulette of Regret", "casDesc": "Pick a color, pick your stake, spin the wheel. 🔴 Red & ⚫ Black pay ×2. Land the rare 💚 Lime and win ×5!", "colRed": "🔴 Red ×2", "colBlack": "⚫ Black ×2", "colLime": "💚 Lime ×5", "betAllShort": "ALL", "pickColor": "— pick a color —", "bettingLine": "Betting {a} XP on {c}", "spin": "🎡 SPIN", "nameRed": "red", "nameBlack": "black", "nameLime": "lime", "casPick": "Pick a color first, you absolute gambler.", "casSpin": "The wheel spins... 🎡", "casWon": "🎉 WON +{n} XP! It landed on {c}.", "casLime": "💚 LIME JACKPOT! +{n} XP! It landed on {c}.", "casLost": "💀 It landed on {c}. Lost {n} XP.", "rockTitle": "Pet Rock™ has thoughts:", "badgeReward": "+{n} XP earned!", "chessOpen": "Your move. (You're White ♙)", "chessThink2": "🤖 Bot is plotting...", "chessMove2": "Your move — make it count."}, "anec": ["I have been sitting here for 4 billion years. You did one push-up. We are not the same.", "Did you know? I once rolled 2 centimeters in 1995. Absolute thrill ride.", "I don't have lungs, eyes, or a face, yet somehow I'm less tired than you.", "My therapist says I have commitment issues. I've been in this exact spot my whole life.", "Fun fact: I'm technically older than every decision you've ever regretted.", "I watched a dust particle float by yesterday. Wildest day of my life.", "People say 'dumb as a rock' like it's an insult. I have never paid rent. Who's dumb?", "I tried meditation once. Turns out I'd already been doing it for a millennium.", "Geology joke: I'm a little boulder than I look.", "I don't believe in horoscopes. I believe in sediment.", "You completed a hard task. I supervised. We make a great team.", "Secret between us: that 'pet' next door? A pebble. Total amateur.", "I've never been bored a single day. That's the whole pitch, honestly.", "I would clap for you but, as established, I am a rock.", "One time a kid skipped me across a pond. Eleven bounces. I peaked early.", "If you listen closely I have nothing to say. Soothing, isn't it?", "Status update: still a rock. Thriving.", "I outlasted three of your hobbies this month alone. No notes."]}, "uk": {"taglines": ["Професійно лікуємо «нудно» прямо зараз.", "Нічого не робити — злочин. А ми поліція.", "Побічні ефекти: підозріло багато веселощів.", "100% органічна, фермерська, крафтова дурня."], "completeQuips": ["Чудово. Просто чудово.", "Браво!", "Сміливо. Хаотично. Культово.", "Пік людських досягнень.", "Майже впорався (мабуть)."], "rerollQuips": ["Занадто гостро? Гаразд, боягузе. 🎲", "Перетасовую долю...", "Перебірливий, ага.", "Наближається новий жах."], "ranks": [["Картопля Нудьги", "Шляхетний крохмаль, що нічого не робить."], ["Напівсвідомий Лінивець", "Суспільство вже майже терпить тебе."], ["Продуктивна Людина", "Ти встав. Добровільно. Ого."], ["Гоблін Хаосу", "Капості: небезпечно високі."], ["Сертифікований Куратор Вайбу", "Тепер нудьга боїться тебе."], ["Помірно Вражаюча Легенда", "Хтось трохи пишається."], ["Верховний Вбивця Нудьги", "Нудьга подала заборонний припис."], ["Живий Мем Продуктивності", "Надто крутий, щоб нудьгувати."]], "tasks": {"easy": ["Дивись на стіну, поки не стане незручно. Потім ще трохи.", "Втримай ложку на носі 30 секунд. Оголоси себе олімпійцем.", "Виголоси палку 60-секундну промову нагороди кімнатній рослині.", "Випий склянку води, як драматичний актор у рекламі люксу.", "Напиши другу лише слово «Яйце» і не пояснюй нічого.", "Дві хвилини коментуй своє життя, як тихий диктор про природу.", "Дійди до кухні, забудь навіщо, повернись. Досягнення!", "Зобрази найкращий сміх лиходія й тримай, поки не закінчиться повітря.", "Дві хвилини рухайся домом виключно в уповільненій зйомці.", "Постав кожним дверям оцінку від 1 до 10. Лагідно повідом їм.", "Влаштуй собі повільні оплески за те, що встав.", "Відпрацьовуй у дзеркалі обличчя «шокований подих», поки не стане ідеальним.", "Прошепочи «у тебе все вийде» наступному предмету, до якого торкнешся. Щиро.", "З'їж щось, тримаючи напружений зоровий контакт із фотографією."], "normal": ["Навчись жонглювати рівно двома предметами протягом 5 хвилин.", "Намалюй жахливий портрет знаменитості з пам'яті. Гордо підпиши.", "Стій на одній нозі й розповідай алфавіт у зворотному порядку.", "Прибери кімнату, але тільки з жахливим британським акцентом.", "Напиши з трьох речень глибоку передісторію випадкового предмета.", "Вигадай нове свято: назва, маскот, одна дивна традиція.", "Напиши лютий пасивно-агресивний відгук на свій холодильник.", "Збудуй найвищу вежу з предметів на столі.", "Промов алфавіт на одному диханні. Тепер побий свій рекорд.", "Напиши трагічний вірш на 4 рядки про останнє, що ти з'їв.", "Перевпорядкуй головний екран телефона в веселковий градієнт.", "Крути ручку навколо великого пальця 60 секунд без зупинок.", "Зобрази кожного у домі. Чесно оціни свою точність.", "Завчи перші 8 цифр числа пі й продекламуй, як священні слова."], "hard": ["Зроби 50 стрибків, вигукуючи собі компліменти.", "Перевпорядкуй цілу полицю чи шухляду суто за кольором.", "Навчись казати «My hovercraft is full of eels» трьома мовами.", "Напиши щирий лист-вибачення на сторінку занедбаній рослині.", "Виконай 5-хвилинний танець під пісню, яку щиро ненавидиш.", "Прибери стіл, коментуючи як ведучий розкішного шоу про ремонт.", "Вивчи вірусний танець і виконай повністю, без сорому.", "Перевпорядкуй гардероб за емоцією, яку викликає кожна річ.", "Зроби 100 присідань; на кожному 10-му вигукуй нову життєву ціль.", "Збудуй фортецю з ковдр і проведи в ній офіційну «нараду».", "Сплануй детальну 7-денну вигадану відпустку в країну, яку не покажеш на мапі.", "Напиши історію на сторінку, де кожне речення з наступної літери.", "Зніми власне відео «фітнес-інфлюенсера». Ніколи не публікуй.", "Приготуй щось лише з інгредієнтів на одну літеру."]}, "mystery": ["Привид-шепотун: підійди до вікна й прошепочи «Вони знають» зовнішньому світу.", "Підлога — це лава: дійди до кухні й назад, не торкаючись ногами підлоги.", "Таємний агент: утримай друга на телефоні 2 хвилини, не кажучи літеру «Е».", "Шкарпетковий снайпер: закинь 5 скручених шкарпеток у кошик з іншого кінця кімнати.", "Зірка душу: виконай цілу пісню в гребінець, як на аншлаговому концерті.", "Картонний архітектор: збудуй щось міцне зі сміття на переробку.", "Куряча дипломатія: спілкуйся лише кудкудаканням 60 секунд.", "Критик меблів: проведи серйозну хвилинну лекцію про найгірший стілець.", "Перемовник з льодом: дивись на кубик льоду й коментуй його трагічну загибель.", "Герой у плащі: зав'яжи рушник-плащ і героїчно позуй у 5 кімнатах.", "Не той номер: залиш собі голосове, вдаючи власного асистента.", "Конферансьє: 2 хвилини представляй кожен предмет, який береш, як цирковий номер.", "Жива статуя: завмри в одній позі на 90 секунд. Без сіпань.", "Загублений дослідник: склади мапу дому, ніби ти перша людина, що його відкрила.", "Самокоронація: зроби корону з підручних речей і прав домом 3 хвилини."], "badges": {"first": ["Перші Кроки", "Виконай своє найперше завдання."], "cured": ["Нудьгу Вилікувано", "Досягни денної цілі 750 XP уперше."], "royalty": ["Королівська Нудьга", "Досягни денної цілі 5 днів поспіль."], "streak3": ["У Вогні", "Досягни 3-денної серії."], "legend": ["Абсолютна Легенда", "Виконай 3 складні завдання за день."], "couch": ["Чемпіон Дивана", "Витрать усі 4 реролли."], "mystery": ["Магніт Таємниць", "Виконай 5 завдань Таємничої Скриньки."], "chicken": ["Найбільший Боягуз", "Відмовся від таємниці 10 разів поспіль."], "spender": ["Марнотратник", "Купи свій перший предмет."], "impulse": ["Імпульсивний Покупець", "Купи 3 предмети менш ніж за хвилину."], "caffeine": ["Кофеїновий", "Купи Золоту Чашку Кави."], "briber": ["Хабародавець", "Поповни реролли за допомогою Хабаря."], "down": ["Догори Дриґом", "Вдягни Гравітаційні Чоботи."], "chess": ["Гросмейстер Сміття", "Перемож легкого бота в Шахофобії."], "gambler": ["Хронічний Гравець", "Зроби 5 ставок на колесі «Подвоїти або втратити»."], "roller": ["Гравець по-крупному", "Виграй ставку 500 XP або більше."], "broke": ["На Дні", "Витрать усе аж до 0 XP."], "hoard": ["Накопичувач XP", "Заробити 5 000 XP загалом."], "kaboom": ["БАБАХ", "Досягни 3 рівня і розблокуй Престиж-Ядерку."]}, "shop": {"coffee": ["Золота Чашка Кави", "Подвоює XP за завдання на 5 хвилин. Можна купувати знову."], "bribe": ["Хабар", "Підкупи богів реролу: миттєво поповни пул до 4. Можна купувати знову."], "gravity": ["Гравітаційні Чоботи", "Перевертає всю панель догори дриґом, доки не знімеш. Хаос."], "chess": ["Шахофобія", "Зіграй у шахи проти бота. Перемога = 1000 XP. Кулдаун 30 хв."], "rock": ["Віртуальний Камінь-Улюбленець", "Не робить геть нічого. Справжня вигода."], "sock": ["Самотня Шкарпетка", "Її пара зникла назавжди. Бережи її."], "cert": ["Сертифікат Участі", "Доказ, що ти, технічно, був присутній."], "crown": ["Невидима Корона", "Така ексклюзивна, що її ніхто — навіть ти — не бачить."], "star": ["Цифрова Золота Зірка", "«Вітаємо з виконанням мінімуму»."]}, "ui": {"nextLevel": "Наступний рівень", "dailyGoal": "Денна ціль", "streak": "Серія", "daysRow": "днів поспіль.", "daysRowKeep": "днів поспіль. Не зірви її.", "dailyCured": "✅ На сьогодні вилікувано!", "dailyToGo": "Лишилось {n} XP.", "xpToSpend": "XP на витрати", "multPrefix": "XP ×", "prestigeLabel": "Престиж {n}", "mysteryTitle": "🎁 Таємнича Скринька", "mysteryDesc": "Прихований сховок чистого хаосу. Відмовляйся скільки завгодно — без лімітів, кулдаунів і покарань.", "surprise": "🎲 ЗДИВУЙ МЕНЕ!", "didIt": "✅ Я зробив!", "chickenOut": "🐔 Злякатися", "taskTitle": "📋 Меню Завдань", "taskDesc": "Фільтруй за складністю або дивись усі. Виконай — і з'явиться нове завдання.", "rerolls": "🎲 Реролли", "leftSuffix": "{n}/4 лишилось", "recharging": "Відновлення: {t}", "fAll": "😵 Усі", "fEasy": "🟢 Легко · 100", "fNormal": "🔵 Норм · 250", "fHard": "🔴 Хард · 500", "done": "✅ Готово", "reroll": "🎲 Інше", "easyU": "ЛЕГКО", "normalU": "НОРМ", "hardU": "ХАРД", "emptyTasks": "Тут поки порожньо.", "casinoTitle": "🎰 Подвоїти або Втратити", "casinoDesc": "Постав свій XP. 50/50. Виграєш — подвоїш, програєш — ну... Чистий адреналін.", "bet": "Ставка {n}", "betAll": "Поставити ВСЕ", "casinoSpin": "Крутимо колесо долі...", "casinoWon": "🎉 ВИГРАВ {n} XP! Казино плаче.", "casinoLost": "💀 Втрачено {n} XP. Колесо жорстоке.", "casinoBroke": "Ти банкрут. Навіть колесо тебе жаліє.", "shopTitle": "🛒 Магазин Мотлоху", "shopDesc": "Витрать чесно зароблений XP на мотлох і кілька справді корисних (хаотичних) гаджетів.", "buy": "Купити", "buyUse": "Купити й вжити", "owned": "✓ Є", "needMore": "Треба ще {n}", "play": "▶ Грати", "equip": "Вдягти", "unequip": "Зняти", "cooldown": "Кулдаун {n}хв", "invTitle": "🎒 Твоя Скарбниця", "invEmpty": "Порожньо. Сумно. Купи якогось мотлоху.", "prestigeTitle": "☢️ ПРЕСТИЖ", "prestigeDesc": "Ти розблокував БАБАХ. Натисни, щоб знищити ВЕСЬ XP, рівні та інвентар — але отримай постійний трофей +10% XP, що стакається назавжди.", "nuke": "☢️ БАБАХ ☢️", "nukeConfirm": "☢️ БАБАХ ☢️\nЦе СТИРАЄ весь XP, рівень та весь інвентар. Бейджі лишаються, і ти отримуєш ПОСТІЙНИЙ трофей +10% XP, що стакається. Підірвати?", "nukeToast": "☢️ БАБАХ! Відроджений з +{n}% XP назавжди.", "badgesTitle": "🏅 Полиця Досягнень", "badgesDesc": "Розблоковуються автоматично за дивно специфічні дії.", "locked": "???", "trophyName": "Трофей Престижу ×{n}", "trophyDesc": "+{n}% XP назавжди.", "reset": "🗑️ Скинути все (повне стирання)", "smallprint": "Усе зберігається в браузері: XP, рівень, серія, реролли, магазин, бейджі, престиж і бусти.", "resetConfirm": "Повне стирання — XP, рівні, серія, магазин, бейджі, престиж. Без відміни. Продовжити?", "resetToast": "Відроджений як скромна картоплина. 🥔", "boostCoffee": "☕ Подвійний XP: {t}", "boostGravity": "🥾 Гравітаційні Чоботи вдягнені (все догори дриґом)", "luTitle": "НОВИЙ РІВЕНЬ!", "luAscend": "Ти піднявся до", "luBtn": "Оце так 😎", "lvlShort": "РІВ", "celebTitle": "ТИ ЗМІГ!", "celebMain": "Ти офіційно <strong>вилікувався від вірусу нудьги</strong> сьогодні!", "celebSub": "Симптоми: самовдоволення і жодних планів на завтра.", "celebBtn": "Купатися у славі ✨", "buTitle": "БЕЙДЖ РОЗБЛОКОВАНО!", "buBtn": "Забрати 🤩", "chessIntro": "Ти граєш білими. Захопи короля ворога, щоб виграти 1000 XP. Торкнись фігури, потім клітинки.", "chessYourMove": "Твій хід. (Білі)", "chessThinking": "Бот думає...", "chessWin": "👑 Ти захопив короля! +1000 XP", "chessLoss": "💀 Бот забрав твого короля. Кулдаун почався.", "chessResign": "Здатися 🏳️", "chessYourMoveShort": "Твій хід.", "acquired": "🛍️ Придбано: {name}!", "notEnough": "Недостатньо XP. Піди торкнись хаосу.", "coffeeToast": "☕ ПОДВІЙНИЙ XP на 5 хвилин! Жени!", "bribeToast": "💵 Хабар прийнято — пул реролів поповнено до 4!", "chickenToast": "🐔 Кудкудак! Пропущено. Без покарань.", "cooldownToast": "♟️ Шахофобія на кулдауні.", "langLabel": "Мова", "casTitle": "🎰 Рулетка Жалю", "casDesc": "Обери колір, став ставку, крути колесо. 🔴 Червоне та ⚫ Чорне дають ×2. Спіймай рідкісне 💚 Лайм — виграєш ×5!", "colRed": "🔴 Червоне ×2", "colBlack": "⚫ Чорне ×2", "colLime": "💚 Лайм ×5", "betAllShort": "ВСЕ", "pickColor": "— обери колір —", "bettingLine": "Ставка {a} XP на {c}", "spin": "🎡 КРУТИТИ", "nameRed": "червоне", "nameBlack": "чорне", "nameLime": "лайм", "casPick": "Спершу обери колір, азартний гравцю.", "casSpin": "Колесо крутиться... 🎡", "casWon": "🎉 ВИГРАВ +{n} XP! Випало {c}.", "casLime": "💚 ЛАЙМ-ДЖЕКПОТ! +{n} XP! Випало {c}.", "casLost": "💀 Випало {c}. Втрачено {n} XP.", "rockTitle": "Камінь-улюбленець™ має думки:", "badgeReward": "+{n} XP отримано!", "chessOpen": "Твій хід. (Ти білими ♙)", "chessThink2": "🤖 Бот замислив підступ...", "chessMove2": "Твій хід — не схибни."}, "anec": ["Я сиджу тут 4 мільярди років. Ти зробив одне віджимання. Ми не рівня.", "А ти знав? Якось у 1995-му я прокотився на 2 сантиметри. Шалені емоції.", "У мене немає легень, очей чи обличчя, але я чомусь менш втомлений за тебе.", "Терапевт каже, що я боюся зобов'язань. Я все життя на одному місці.", "Цікавий факт: я технічно старший за кожне твоє рішення, про яке ти шкодуєш.", "Учора повз мене пролетіла порошинка. Найдикіший день життя.", "Кажуть «тупий як камінь», ніби це образа. Я ніколи не платив за оренду. Хто тут тупий?", "Спробував якось медитувати. Виявилось, я це роблю вже тисячоліття.", "Геологічний жарт: я трохи «брутальніший», ніж здаюся.", "Я не вірю в гороскопи. Я вірю в осад.", "Ти виконав складне завдання. Я наглядав. Гарна команда.", "Між нами: той «улюбленець» по сусідству? Галька. Повний дилетант.", "Я жодного дня не нудьгував. Оце і весь секрет, чесно.", "Я б поплескав, але, як з'ясувалося, я камінь.", "Якось дитина пустила мене «млинцями» по ставку. Одинадцять стрибків. Я рано досяг піку.", "Прислухайся — мені нічого сказати. Заспокоює, правда ж?", "Статус: досі камінь. Процвітаю.", "Я пережив три твої хобі лише цього місяця. Без коментарів."]}, "es": {"taglines": ["Curando el 'meh' profesionalmente desde ahora.", "No hacer nada es un crimen. Somos la policía.", "Efectos secundarios: cantidades sospechosas de diversión.", "Tonterías 100% orgánicas y artesanales."], "completeQuips": ["Magnífico. De verdad.", "¡Beso de chef!", "Audaz. Caótico. Icónico.", "Cima del logro humano.", "¡Lo clavaste (probablemente)!"], "rerollQuips": ["¿Demasiado fuerte? Bien, cobarde. 🎲", "Cambiando el destino...", "Qué exigente.", "Se acerca un nuevo horror."], "ranks": [["Patata del Aburrimiento", "Un noble almidón que no hace nada."], ["Perezoso Semiconsciente", "La sociedad casi te tolera."], ["Humano Productivo", "Te levantaste. Voluntariamente. Vaya."], ["Goblin del Caos", "Travesura: peligrosamente alta."], ["Curador de Vibras Certificado", "El aburrimiento te teme."], ["Leyenda Algo Impresionante", "Alguien está algo orgulloso."], ["Supremo Asesino del Aburrimiento", "El aburrimiento pidió una orden de alejamiento."], ["Meme Viviente de la Productividad", "Demasiado genial para aburrirte."]], "tasks": {"easy": ["Mira fijamente una pared hasta que sea incómodo. Luego un poco más.", "Equilibra una cuchara en tu nariz 30 segundos. Declárate olímpico.", "Da un discurso de premio apasionado de 60 segundos a una planta.", "Bebe un vaso de agua como actor dramático en un anuncio de lujo.", "Escríbele a un amigo solo la palabra 'Huevo' y no expliques nada.", "Narra tu vida como un documental de naturaleza durante 2 minutos.", "Ve a la cocina, olvida por qué, vuelve. ¡Logro desbloqueado!", "Haz tu mejor risa de villano y mantenla hasta quedarte sin aire.", "Muévete por casa exclusivamente en cámara lenta durante 2 minutos.", "Dale a cada puerta una nota sobre 10. Comunícasela con delicadeza.", "Date un aplauso lento por haberte levantado con éxito.", "Practica tu cara de 'jadeo de sorpresa' en el espejo hasta perfeccionarla.", "Susúrrale 'tú puedes' al siguiente objeto que toques. De corazón.", "Cómete un snack manteniendo contacto visual intenso con una foto."], "normal": ["Aprende a hacer malabares con dos objetos durante 5 minutos.", "Dibuja un retrato horrible de un famoso de memoria. Fírmalo con orgullo.", "Equilíbrate en un pie recitando el abecedario al revés.", "Limpia tu cuarto, pero solo con un acento británico horrible.", "Escribe una historia de fondo de 3 frases para un objeto al azar.", "Inventa una fiesta nueva: nombre, mascota y una tradición rara.", "Escribe una reseña de Yelp salvaje y pasivo-agresiva de tu nevera.", "Construye la torre más alta con objetos de tu escritorio.", "Recita el abecedario de un respiro. Ahora supera tu récord.", "Escribe un poema trágico de 4 versos sobre lo último que comiste.", "Reorganiza la pantalla de inicio del móvil en un degradado arcoíris.", "Haz girar un bolígrafo alrededor del pulgar 60 segundos sin parar.", "Imita a todos los de tu casa. Califica tu precisión con honestidad.", "Memoriza los primeros 8 dígitos de pi y recítalos como letras sagradas."], "hard": ["Haz 50 saltos de tijera gritándote cumplidos.", "Reorganiza un estante o cajón entero solo por color.", "Aprende a decir 'My hovercraft is full of eels' en tres idiomas.", "Escribe una carta de disculpa sentida a una planta descuidada.", "Baila 5 minutos comprometido a una canción que odias de verdad.", "Limpia a fondo un escritorio narrando como presentador de reformas de lujo.", "Aprende un baile viral y ejecútalo entero, sin vergüenza.", "Reorganiza tu armario según la emoción que te da cada prenda.", "Haz 100 sentadillas; en cada 10ª grita una nueva meta de vida.", "Construye un fuerte de mantas y celebra una 'reunión' formal dentro.", "Planea unas vacaciones ficticias de 7 días a un país que no ubicas en el mapa.", "Escribe un relato de una página donde cada frase empiece con la letra siguiente.", "Graba tu vídeo de 'influencer fitness'. No lo publiques nunca.", "Cocina algo usando solo ingredientes que empiecen con la misma letra."]}, "mystery": ["El Susurrador Fantasmal: ve a una ventana y susúrrale 'Lo saben' al mundo exterior.", "El Suelo es Lava: ve a la cocina y vuelve sin que tus pies toquen el suelo.", "El Agente Secreto: mantén a un amigo al teléfono 2 minutos sin decir la letra 'E'.", "El Francotirador de Calcetines: encesta 5 calcetines en un cesto desde lejos.", "La Estrella de la Ducha: canta una canción entera en un cepillo como en un estadio.", "El Arquitecto de Cartón: construye algo sólido solo con reciclaje.", "El Diplomático Gallina: comunícate solo cacareando durante 60 segundos.", "El Crítico de Muebles: da una charla TED seria de 1 minuto sobre tu peor silla.", "El Negociador de Hielo: mira fijamente un cubito y narra su trágica desaparición.", "El Cruzado con Capa: átate una toalla de capa y posa heroico en 5 habitaciones.", "El Número Equivocado: déjate un mensaje de voz fingiendo ser tu asistente.", "El Maestro de Ceremonias: presenta cada objeto que tomes durante 2 minutos como un acto de circo.", "La Estatua Viviente: mantén una pose congelada 90 segundos. Sin moverte.", "El Explorador Perdido: mapea tu casa como el primer humano en descubrirla.", "La Autocoronación: haz una corona con cosas de casa y reina 3 minutos."], "badges": {"first": ["Primeros Pasos", "Completa tu primera tarea."], "cured": ["Aburrimiento Curado", "Alcanza la meta diaria de 750 XP una vez."], "royalty": ["Realeza del Aburrimiento", "Alcanza la meta diaria 5 días seguidos."], "streak3": ["En Llamas", "Llega a una racha de 3 días."], "legend": ["Leyenda Absoluta", "Completa 3 tareas Difíciles en un día."], "couch": ["Campeón Sofá-Patata", "Gasta los 4 rerolls."], "mystery": ["Imán de Misterios", "Completa 5 tareas de la Caja Misteriosa."], "chicken": ["La Gallina Suprema", "Acobárdate de un Misterio 10 veces seguidas."], "spender": ["Gran Comprador", "Compra tu primer artículo."], "impulse": ["Comprador Impulsivo", "Compra 3 artículos en menos de un minuto."], "caffeine": ["Cafeinado", "Compra la Taza de Café Dorada."], "briber": ["El Sobornador", "Usa el Dinero del Soborno para rellenar rerolls."], "down": ["Patas Arriba", "Equipa las Botas de Gravedad."], "chess": ["Gran Maestro de la Basura", "Vence al bot fácil en Ajedrezfobia."], "gambler": ["Jugador Crónico", "Arriésgate en la ruleta Doble-o-Nada 5 veces."], "roller": ["Apostador de Élite", "Gana una apuesta de 500 XP o más."], "broke": ["Tocar Fondo", "Gástalo todo hasta 0 XP."], "hoard": ["Acaparador de XP", "Gana 5.000 XP en total."], "kaboom": ["KABOOM", "Llega al Nivel 3 y desbloquea el Nuke de Prestigio."]}, "shop": {"coffee": ["La Taza de Café Dorada", "Duplica TODO el XP de tareas 5 minutos. Recomprable."], "bribe": ["El Dinero del Soborno", "Soborna a los dioses del reroll: rellena el pool a 4 al instante. Recomprable."], "gravity": ["Las Botas de Gravedad", "Voltea todo el panel hasta que lo quites. Caos."], "chess": ["Ajedrezfobia", "Juega ajedrez vs un bot básico. Ganar = 1000 XP. Cooldown 30 min."], "rock": ["Mascota Roca Virtual", "No hace literalmente nada. Toda una ganga."], "sock": ["Calcetín Solitario", "Su pareja se fue para siempre. Cuídalo."], "cert": ["Certificado de Participación", "Prueba de que, técnicamente, estuviste."], "crown": ["Corona Invisible", "Tan exclusiva que nadie — ni tú — la ve."], "star": ["Estrella Dorada Digital", "'Felicidades por hacer lo mínimo.'"]}, "ui": {"nextLevel": "Siguiente nivel", "dailyGoal": "Meta diaria", "streak": "Racha", "daysRow": "días seguidos.", "daysRowKeep": "días seguidos. No la rompas.", "dailyCured": "✅ ¡Curado por hoy!", "dailyToGo": "Solo faltan {n} XP.", "xpToSpend": "XP para gastar", "multPrefix": "XP ×", "prestigeLabel": "Prestigio {n}", "mysteryTitle": "🎁 Caja Misteriosa", "mysteryDesc": "Una bóveda oculta de puro caos. Acobárdate cuantas veces quieras — sin límites, sin cooldown, sin penalización.", "surprise": "🎲 ¡SORPRÉNDEME!", "didIt": "✅ ¡Lo hice!", "chickenOut": "🐔 Acobardarse", "taskTitle": "📋 El Menú de Tareas", "taskDesc": "Filtra por dificultad o velas todas. Completa una y entra una nueva.", "rerolls": "🎲 Rerolls", "leftSuffix": "{n}/4 quedan", "recharging": "Recargando: {t}", "fAll": "😵 Todas", "fEasy": "🟢 Fácil · 100", "fNormal": "🔵 Normal · 250", "fHard": "🔴 Difícil · 500", "done": "✅ Hecho", "reroll": "🎲 Cambiar", "easyU": "FÁCIL", "normalU": "NORMAL", "hardU": "DIFÍCIL", "emptyTasks": "Nada por aquí ahora.", "casinoTitle": "🎰 Doble o Nada", "casinoDesc": "Apuesta tu XP. 50/50. Ganas y lo doblas, pierdes y... bueno. Adrenalina pura.", "bet": "Apuesta {n}", "betAll": "Apuéstalo TODO", "casinoSpin": "Girando la ruleta del destino...", "casinoWon": "🎉 ¡GANASTE {n} XP! La casa llora.", "casinoLost": "💀 Perdiste {n} XP. La ruleta es cruel.", "casinoBroke": "Estás sin nada. Hasta la ruleta te compadece.", "shopTitle": "🛒 La Tienda de Basura", "shopDesc": "Gasta tu XP en basura y unos gadgets genuinamente útiles (caóticos).", "buy": "Comprar", "buyUse": "Comprar y usar", "owned": "✓ Tienes", "needMore": "Faltan {n}", "play": "▶ Jugar", "equip": "Equipar", "unequip": "Quitar", "cooldown": "Cooldown {n}min", "invTitle": "🎒 Tu Botín", "invEmpty": "Vacío. Trágico. Ve a comprar basura.", "prestigeTitle": "☢️ EL PRESTIGIO", "prestigeDesc": "Desbloqueaste KABOOM. Pulsa para aniquilar TODO tu XP, niveles e inventario — pero gana un trofeo permanente +10% XP que se acumula para siempre.", "nuke": "☢️ KABOOM ☢️", "nukeConfirm": "☢️ KABOOM ☢️\nEsto BORRA todo tu XP, tu nivel y todo tu inventario. Conservas tus insignias y ganas un trofeo PERMANENTE +10% XP que se acumula. ¿Detonar?", "nukeToast": "☢️ ¡KABOOM! Renacido con +{n}% XP para siempre.", "badgesTitle": "🏅 El Estante de Logros", "badgesDesc": "Se desbloquean automáticamente por hacer cosas raras y específicas.", "locked": "???", "trophyName": "Trofeo de Prestigio ×{n}", "trophyDesc": "+{n}% XP para siempre.", "reset": "🗑️ Reiniciar todo (borrado total)", "smallprint": "Todo se guarda en tu navegador: XP, nivel, racha, rerolls, tienda, insignias, prestigio y mejoras.", "resetConfirm": "Borrado total — XP, niveles, racha, tienda, insignias, prestigio. Sin deshacer. ¿Seguir?", "resetToast": "Renacido como una humilde patata. 🥔", "boostCoffee": "☕ XP Doble: {t}", "boostGravity": "🥾 Botas de Gravedad equipadas (todo al revés)", "luTitle": "¡SUBISTE DE NIVEL!", "luAscend": "Has ascendido a", "luBtn": "¡Genial! 😎", "lvlShort": "NIV", "celebTitle": "¡LO LOGRASTE!", "celebMain": "¡Estás oficialmente <strong>curado del virus del aburrimiento</strong> hoy!", "celebSub": "Síntomas: presunción y cero planes para mañana.", "celebBtn": "Disfruta la gloria ✨", "buTitle": "¡INSIGNIA DESBLOQUEADA!", "buBtn": "Recógela 🤩", "chessIntro": "Eres Blancas. Captura al rey enemigo para ganar 1000 XP. Toca una pieza y luego una casilla.", "chessYourMove": "Tu turno. (Blancas)", "chessThinking": "El bot piensa...", "chessWin": "👑 ¡Capturaste al rey! +1000 XP", "chessLoss": "💀 El bot tomó tu rey. Cooldown iniciado.", "chessResign": "Rendirse 🏳️", "chessYourMoveShort": "Tu turno.", "acquired": "🛍️ ¡Adquirido: {name}!", "notEnough": "XP insuficiente. Ve a tocar algo de caos.", "coffeeToast": "☕ ¡XP DOBLE por 5 minutos! ¡Corre!", "bribeToast": "💵 ¡Soborno aceptado — rerolls rellenados a 4!", "chickenToast": "🐔 ¡Cuac! Saltado. Sin penalización.", "cooldownToast": "♟️ Ajedrezfobia en cooldown.", "langLabel": "Idioma", "casTitle": "🎰 Ruleta del Arrepentimiento", "casDesc": "Elige un color, elige tu apuesta, gira la rueda. 🔴 Rojo y ⚫ Negro pagan ×2. ¡Cae en el raro 💚 Lima y gana ×5!", "colRed": "🔴 Rojo ×2", "colBlack": "⚫ Negro ×2", "colLime": "💚 Lima ×5", "betAllShort": "TODO", "pickColor": "— elige un color —", "bettingLine": "Apostando {a} XP a {c}", "spin": "🎡 GIRAR", "nameRed": "rojo", "nameBlack": "negro", "nameLime": "lima", "casPick": "Elige un color primero, jugador empedernido.", "casSpin": "La rueda gira... 🎡", "casWon": "🎉 ¡GANASTE +{n} XP! Cayó en {c}.", "casLime": "💚 ¡JACKPOT LIMA! +{n} XP! Cayó en {c}.", "casLost": "💀 Cayó en {c}. Perdiste {n} XP.", "rockTitle": "La Roca™ tiene cosas que decir:", "badgeReward": "¡+{n} XP ganados!", "chessOpen": "Tu turno. (Eres Blancas ♙)", "chessThink2": "🤖 El bot trama algo...", "chessMove2": "Tu turno — que cuente."}, "anec": ["Llevo aquí 4 mil millones de años. Tú hiciste una flexión. No somos iguales.", "¿Sabías? Una vez rodé 2 centímetros en 1995. Pura adrenalina.", "No tengo pulmones, ojos ni cara, y aun así estoy menos cansada que tú.", "Mi terapeuta dice que temo al compromiso. Llevo toda la vida en este mismo sitio.", "Dato: soy técnicamente más vieja que cada decisión de la que te arrepientes.", "Ayer vi pasar una mota de polvo. El día más salvaje de mi vida.", "Dicen 'tonto como una piedra' como insulto. Nunca pagué alquiler. ¿Quién es el tonto?", "Probé a meditar una vez. Resulta que llevo un milenio haciéndolo.", "Chiste de geología: soy un poco más 'dura' de lo que parezco.", "No creo en horóscopos. Creo en el sedimento.", "Completaste una tarea difícil. Yo supervisé. Buen equipo.", "Entre nosotros: esa 'mascota' de al lado es un guijarro. Aficionado total.", "Nunca me he aburrido ni un día. Ese es todo el secreto.", "Te aplaudiría, pero, como se ha dicho, soy una piedra.", "Un niño me lanzó sobre un estanque. Once rebotes. Llegué pronto a mi cima.", "Si escuchas con atención, no tengo nada que decir. Relajante, ¿verdad?", "Actualización: sigo siendo una piedra. Prosperando.", "Sobreviví a tres de tus aficiones solo este mes. Sin comentarios."]}, "de": {"taglines": ["Heilt 'meh' professionell seit eben.", "Nichtstun ist ein Verbrechen. Wir sind die Polizei.", "Nebenwirkungen: verdächtig viel Spaß.", "100% biologischer, handgemachter Unsinn."], "completeQuips": ["Großartig. Wirklich.", "Perfekt!", "Mutig. Chaotisch. Ikonisch.", "Höhepunkt menschlicher Leistung.", "Voll getroffen (wahrscheinlich)!"], "rerollQuips": ["Zu heftig? Na gut, Feigling. 🎲", "Mische das Schicksal neu...", "Wählerisch.", "Ein neuer Horror naht."], "ranks": [["Langeweile-Kartoffel", "Eine edle Stärke, die nichts tut."], ["Halb Bewusstes Faultier", "Die Gesellschaft erträgt dich fast."], ["Produktiver Mensch", "Du bist aufgestanden. Freiwillig. Wow."], ["Chaos-Kobold", "Unfug: gefährlich hoch."], ["Zertifizierter Vibe-Kurator", "Die Langeweile fürchtet dich."], ["Mäßig Beeindruckende Legende", "Jemand ist leicht stolz."], ["Oberster Langeweile-Bezwinger", "Die Langeweile hat eine Verfügung beantragt."], ["Lebendes Meme der Produktivität", "Zu cool zum Langweilen."]], "tasks": {"easy": ["Starr eine Wand an, bis es unangenehm wird. Dann noch etwas länger.", "Balanciere 30 Sekunden einen Löffel auf der Nase. Erklär dich zum Olympioniken.", "Halt einer Zimmerpflanze eine leidenschaftliche 60-Sekunden-Preisrede.", "Trink ein Glas Wasser wie ein dramatischer Schauspieler im Luxus-Werbespot.", "Schreib einem Freund nur das Wort 'Ei' und erklär nichts weiter.", "Kommentiere 2 Minuten dein Leben wie ein leiser Naturdokumentar-Sprecher.", "Geh in die Küche, vergiss warum, geh zurück. Erfolg freigeschaltet!", "Mach dein bestes Schurkenlachen und halt es, bis dir die Luft ausgeht.", "Beweg dich 2 Minuten ausschließlich in Zeitlupe durch die Wohnung.", "Gib jeder Tür eine Note von 1 bis 10. Teile sie ihr behutsam mit.", "Spendier dir langsamen Applaus dafür, dass du aufgestanden bist.", "Üb vor dem Spiegel dein 'schockiertes Luftholen'-Gesicht zur Perfektion.", "Flüster dem nächsten Gegenstand 'du schaffst das' zu. Ernsthaft.", "Iss einen Snack mit intensivem Augenkontakt zu einem Foto."], "normal": ["Lern, genau zwei Gegenstände 5 Minuten lang zu jonglieren.", "Zeichne aus dem Gedächtnis ein furchtbares Promi-Porträt. Signier es stolz.", "Balanciere auf einem Bein und sag das Alphabet rückwärts auf.", "Räum dein Zimmer auf, aber nur mit furchtbarem britischem Akzent.", "Schreib eine 3-Satz-Hintergrundgeschichte für einen zufälligen Gegenstand.", "Erfinde einen neuen Feiertag: Name, Maskottchen, eine seltsame Tradition.", "Schreib eine bissige, passiv-aggressive Yelp-Bewertung deines Kühlschranks.", "Bau den höchsten freistehenden Turm aus Sachen auf deinem Schreibtisch.", "Sag das Alphabet in einem Atemzug auf. Jetzt brich deinen Rekord.", "Schreib ein tragisches 4-Zeilen-Gedicht über dein letztes Essen.", "Ordne deinen Handy-Startbildschirm zu einem Regenbogenverlauf.", "Dreh einen Stift 60 Sekunden ununterbrochen um deinen Daumen.", "Imitier jeden im Haushalt. Bewerte deine Treffsicherheit ehrlich.", "Lern die ersten 8 Stellen von Pi und trag sie wie heilige Verse vor."], "hard": ["Mach 50 Hampelmänner, während du dir Komplimente zuschreist.", "Sortier ein ganzes Regal oder eine Schublade rein nach Farbe.", "Lern, 'My hovercraft is full of eels' in drei Sprachen zu sagen.", "Schreib einer vernachlässigten Pflanze einen herzlichen Entschuldigungsbrief.", "Tanz 5 Minuten voll engagiert zu einem Lied, das du wirklich hasst.", "Reinige einen Schreibtisch und kommentiere wie ein Luxus-Renovierungsmoderator.", "Lern einen viralen Tanz und führ ihn komplett auf, ohne Scham.", "Sortier deinen Kleiderschrank nach dem Gefühl, das jedes Teil auslöst.", "Mach 100 Kniebeugen; bei jeder 10. schrei ein neues Lebensziel.", "Bau eine Decken-Festung und halt darin ein förmliches 'Meeting' ab.", "Plan einen detaillierten 7-Tage-Fantasieurlaub in ein Land, das du nicht findest.", "Schreib eine Seite, in der jeder Satz mit dem nächsten Buchstaben beginnt.", "Dreh dein eigenes 'Fitness-Influencer'-Video. Veröffentlich es nie.", "Koch etwas nur aus Zutaten, die mit demselben Buchstaben beginnen."]}, "mystery": ["Der Geisterflüsterer: Geh ans Fenster und flüster der Außenwelt 'Sie wissen es' zu.", "Der Boden ist Lava: Komm in die Küche und zurück, ohne den Boden zu berühren.", "Der Geheimagent: Halt einen Freund 2 Minuten am Telefon, ohne 'E' zu sagen.", "Der Socken-Scharfschütze: Triff aus der Ferne 5 Socken in einen Korb.", "Der Dusch-Superstar: Sing ein ganzes Lied in eine Haarbürste wie im ausverkauften Stadion.", "Der Karton-Architekt: Bau etwas Stabiles nur aus Altpapier.", "Der Hühner-Diplomat: Kommuniziere 60 Sekunden nur durch Gackern.", "Der Möbelkritiker: Halt einen ernsten 1-Minuten-Vortrag über deinen schlimmsten Stuhl.", "Der Eis-Verhandler: Starr einen Eiswürfel an und kommentiere sein tragisches Ende.", "Der Umhang-Held: Bind dir ein Handtuch-Cape um und posier heldenhaft in 5 Räumen.", "Die Falsche Nummer: Hinterlass dir eine Sprachnachricht als dein eigener Assistent.", "Der Zirkusdirektor: Stell 2 Minuten jeden Gegenstand wie eine Zirkusnummer vor.", "Die Lebende Statue: Halt 90 Sekunden eine eingefrorene Pose. Kein Zucken.", "Der Verlorene Entdecker: Kartografiere dein Zuhause als erster Mensch überhaupt.", "Die Selbstkrönung: Bastel eine Krone aus Haushaltskram und herrsche 3 Minuten."], "badges": {"first": ["Erste Schritte", "Erledige deine allererste Aufgabe."], "cured": ["Langeweile Geheilt", "Erreich einmal das Tagesziel von 750 XP."], "royalty": ["Langeweile-Adel", "Erreich das Tagesziel 5 Tage in Folge."], "streak3": ["In Flammen", "Erreich eine 3-Tage-Serie."], "legend": ["Absolute Legende", "Erledige 3 schwere Aufgaben an einem Tag."], "couch": ["Couch-Kartoffel-Champion", "Verbrauch alle 4 Rerolls."], "mystery": ["Mysterien-Magnet", "Erledige 5 Aufgaben der Mystery Box."], "chicken": ["Das Ultimative Huhn", "Kneif 10-mal in Folge bei einer Mystery-Aufgabe."], "spender": ["Großzügiger Käufer", "Kauf deinen ersten Gegenstand."], "impulse": ["Impulskäufer", "Kauf 3 Gegenstände in unter einer Minute."], "caffeine": ["Koffeiniert", "Kauf die Goldene Kaffeetasse."], "briber": ["Der Bestecher", "Nutz Bestechungsgeld, um Rerolls aufzufüllen."], "down": ["Kopfüber", "Rüste die Schwerkraftstiefel aus."], "chess": ["Großmeister des Mülls", "Besiege den leichten Bot in Schachophobie."], "gambler": ["Chronischer Zocker", "Riskier 5-mal am Doppelt-oder-Nichts-Rad."], "roller": ["High Roller", "Gewinn eine Wette von 500 XP oder mehr."], "broke": ["Tiefpunkt", "Brenn ganz runter auf 0 XP."], "hoard": ["XP-Hamster", "Verdien insgesamt 5.000 XP."], "kaboom": ["KABOOM", "Erreich Level 3 und schalte die Prestige-Nuke frei."]}, "shop": {"coffee": ["Die Goldene Kaffeetasse", "Verdoppelt ALLE Aufgaben-XP für 5 Minuten. Wiederkaufbar."], "bribe": ["Das Bestechungsgeld", "Besteche die Reroll-Götter: füll den Pool sofort auf 4. Wiederkaufbar."], "gravity": ["Die Schwerkraftstiefel", "Dreht das ganze Dashboard auf den Kopf, bis du sie ablegst. Chaos."], "chess": ["Schachophobie", "Spiel Schach gegen einen einfachen Bot. Sieg = 1000 XP. 30-Min-Cooldown."], "rock": ["Virtueller Haustier-Stein", "Tut absolut nichts. Ein echtes Schnäppchen."], "sock": ["Einzelne Einsame Socke", "Ihr Partner ist für immer weg. Hüte sie."], "cert": ["Teilnahme-Zertifikat", "Beweis, dass du, technisch gesehen, da warst."], "crown": ["Unsichtbare Krone", "So exklusiv, dass sie niemand — auch du nicht — sieht."], "star": ["Digitaler Goldstern", "'Glückwunsch zum absoluten Minimum.'"]}, "ui": {"nextLevel": "Nächstes Level", "dailyGoal": "Tagesziel", "streak": "Serie", "daysRow": "Tage in Folge.", "daysRowKeep": "Tage in Folge. Brich sie nicht ab.", "dailyCured": "✅ Für heute geheilt!", "dailyToGo": "Nur noch {n} XP.", "xpToSpend": "XP zum Ausgeben", "multPrefix": "XP ×", "prestigeLabel": "Prestige {n}", "mysteryTitle": "🎁 Mystery Box", "mysteryDesc": "Ein verstecktes Verlies puren Chaos. Kneif so oft du willst — keine Limits, kein Cooldown, keine Strafe.", "surprise": "🎲 ÜBERRASCH MICH!", "didIt": "✅ Hab's geschafft!", "chickenOut": "🐔 Kneifen", "taskTitle": "📋 Das Aufgabenmenü", "taskDesc": "Nach Schwierigkeit filtern oder alle sehen. Erledige eine und eine neue rückt nach.", "rerolls": "🎲 Rerolls", "leftSuffix": "{n}/4 übrig", "recharging": "Lädt: {t}", "fAll": "😵 Alle", "fEasy": "🟢 Leicht · 100", "fNormal": "🔵 Normal · 250", "fHard": "🔴 Schwer · 500", "done": "✅ Erledigt", "reroll": "🎲 Neu", "easyU": "LEICHT", "normalU": "NORMAL", "hardU": "SCHWER", "emptyTasks": "Hier ist gerade nichts.", "casinoTitle": "🎰 Doppelt oder Nichts", "casinoDesc": "Setz dein XP. 50/50. Gewinn und du verdoppelst, verlier und... na ja. Pure Adrenalin.", "bet": "Setz {n}", "betAll": "Setz ALLES", "casinoSpin": "Das Rad des Schicksals dreht sich...", "casinoWon": "🎉 {n} XP GEWONNEN! Das Haus weint.", "casinoLost": "💀 {n} XP verloren. Das Rad ist grausam.", "casinoBroke": "Du bist pleite. Sogar das Rad bemitleidet dich.", "shopTitle": "🛒 Der Trödelladen", "shopDesc": "Gib hart verdientes XP für Müll und ein paar echt nützliche (chaotische) Gadgets aus.", "buy": "Kaufen", "buyUse": "Kaufen & nutzen", "owned": "✓ Besitzt", "needMore": "Brauch {n} mehr", "play": "▶ Spielen", "equip": "Anlegen", "unequip": "Ablegen", "cooldown": "Cooldown {n}min", "invTitle": "🎒 Dein Hort", "invEmpty": "Leer. Tragisch. Kauf dir etwas Müll.", "prestigeTitle": "☢️ DAS PRESTIGE", "prestigeDesc": "Du hast KABOOM freigeschaltet. Drück den Knopf, um ALL dein XP, Level & Inventar zu vernichten — aber erhalte eine permanente +10% XP-Trophäe, die sich für immer stapelt.", "nuke": "☢️ KABOOM ☢️", "nukeConfirm": "☢️ KABOOM ☢️\nDies LÖSCHT all dein XP, dein Level und dein gesamtes Inventar. Deine Abzeichen bleiben und du erhältst eine PERMANENTE +10% XP-Trophäe, die sich stapelt. Zünden?", "nukeToast": "☢️ KABOOM! Wiedergeboren mit +{n}% XP für immer.", "badgesTitle": "🏅 Das Erfolgsregal", "badgesDesc": "Schalten sich automatisch durch seltsam spezifische Taten frei.", "locked": "???", "trophyName": "Prestige-Trophäe ×{n}", "trophyDesc": "+{n}% XP für immer.", "reset": "🗑️ Alles zurücksetzen (Komplettlöschung)", "smallprint": "Alles speichert im Browser: XP, Level, Serie, Rerolls, Shop, Abzeichen, Prestige & Boosts.", "resetConfirm": "Komplettlöschung — XP, Level, Serie, Shop, Abzeichen, Prestige. Kein Zurück. Weiter?", "resetToast": "Wiedergeboren als bescheidene Kartoffel. 🥔", "boostCoffee": "☕ Doppel-XP: {t}", "boostGravity": "🥾 Schwerkraftstiefel angelegt (alles steht Kopf)", "luTitle": "LEVEL UP!", "luAscend": "Du bist aufgestiegen zu", "luBtn": "Yeah! 😎", "lvlShort": "LVL", "celebTitle": "GESCHAFFT!", "celebMain": "Du bist heute offiziell <strong>vom Langeweile-Virus geheilt</strong>!", "celebSub": "Symptome: Selbstgefälligkeit und null Pläne für morgen.", "celebBtn": "Im Ruhm baden ✨", "buTitle": "ABZEICHEN FREIGESCHALTET!", "buBtn": "Einsammeln 🤩", "chessIntro": "Du bist Weiß. Schlag den gegnerischen König, um 1000 XP zu gewinnen. Tipp eine Figur, dann ein Feld.", "chessYourMove": "Dein Zug. (Weiß)", "chessThinking": "Bot denkt nach...", "chessWin": "👑 Du hast den König geschlagen! +1000 XP", "chessLoss": "💀 Der Bot nahm deinen König. Cooldown gestartet.", "chessResign": "Aufgeben 🏳️", "chessYourMoveShort": "Dein Zug.", "acquired": "🛍️ Erhalten: {name}!", "notEnough": "Nicht genug XP. Geh etwas Chaos anfassen.", "coffeeToast": "☕ DOPPEL-XP für 5 Minuten! Los los los!", "bribeToast": "💵 Bestechung akzeptiert — Reroll-Pool auf 4 aufgefüllt!", "chickenToast": "🐔 Gack! Übersprungen. Keine Strafe.", "cooldownToast": "♟️ Schachophobie hat Cooldown.", "langLabel": "Sprache", "casTitle": "🎰 Roulette der Reue", "casDesc": "Wähl eine Farbe, wähl deinen Einsatz, dreh das Rad. 🔴 Rot & ⚫ Schwarz zahlen ×2. Lande auf dem seltenen 💚 Limette und gewinne ×5!", "colRed": "🔴 Rot ×2", "colBlack": "⚫ Schwarz ×2", "colLime": "💚 Limette ×5", "betAllShort": "ALLES", "pickColor": "— wähl eine Farbe —", "bettingLine": "Einsatz {a} XP auf {c}", "spin": "🎡 DREHEN", "nameRed": "Rot", "nameBlack": "Schwarz", "nameLime": "Limette", "casPick": "Wähl zuerst eine Farbe, du Zocker.", "casSpin": "Das Rad dreht sich... 🎡", "casWon": "🎉 +{n} XP GEWONNEN! Es landete auf {c}.", "casLime": "💚 LIMETTEN-JACKPOT! +{n} XP! Es landete auf {c}.", "casLost": "💀 Es landete auf {c}. {n} XP verloren.", "rockTitle": "Der Stein™ hat Gedanken:", "badgeReward": "+{n} XP verdient!", "chessOpen": "Dein Zug. (Du bist Weiß ♙)", "chessThink2": "🤖 Bot heckt etwas aus...", "chessMove2": "Dein Zug — mach was draus."}, "anec": ["Ich sitze seit 4 Milliarden Jahren hier. Du hast einen Liegestütz gemacht. Wir sind nicht gleich.", "Wusstest du? 1995 bin ich mal 2 Zentimeter gerollt. Reiner Nervenkitzel.", "Ich habe keine Lunge, Augen oder Gesicht, bin aber irgendwie weniger müde als du.", "Mein Therapeut sagt, ich hätte Bindungsangst. Ich war mein ganzes Leben an derselben Stelle.", "Fakt: Ich bin technisch älter als jede Entscheidung, die du bereust.", "Gestern schwebte ein Staubkorn vorbei. Wildester Tag meines Lebens.", "Man sagt 'dumm wie ein Stein' als Beleidigung. Ich habe nie Miete gezahlt. Wer ist dumm?", "Ich habe mal meditiert. Stellt sich raus, ich mach das seit einem Jahrtausend.", "Geologie-Witz: Ich bin ein bisschen 'härter' drauf, als ich aussehe.", "Ich glaube nicht an Horoskope. Ich glaube an Sediment.", "Du hast eine schwere Aufgabe geschafft. Ich habe beaufsichtigt. Tolles Team.", "Unter uns: dieses 'Haustier' nebenan ist ein Kiesel. Totaler Amateur.", "Ich hatte keinen einzigen Tag Langeweile. Das ist der ganze Trick.", "Ich würde klatschen, aber wie gesagt, ich bin ein Stein.", "Ein Kind ließ mich mal über einen Teich springen. Elf Sprünge. Früher Höhepunkt.", "Hör genau hin: Ich habe nichts zu sagen. Beruhigend, oder?", "Update: immer noch ein Stein. Läuft.", "Ich habe allein diesen Monat drei deiner Hobbys überlebt. Keine weiteren Fragen."]}, "ru": {"taglines": ["Профессионально лечим «скучно» прямо сейчас.", "Ничего не делать — преступление. А мы полиция.", "Побочные эффекты: подозрительно много веселья.", "100% органическая, крафтовая чепуха."], "completeQuips": ["Великолепно. Правда.", "Браво!", "Смело. Хаотично. Культово.", "Пик человеческих достижений.", "Почти справился (наверное)!"], "rerollQuips": ["Слишком остро? Ладно, трусишка. 🎲", "Перемешиваю судьбу...", "Привереда.", "Приближается новый ужас."], "ranks": [["Картофелина Скуки", "Благородный крахмал, не делающий ничего."], ["Полусознательный Ленивец", "Общество почти тебя терпит."], ["Продуктивный Человек", "Ты встал. Добровольно. Ого."], ["Гоблин Хаоса", "Шалости: опасно высокие."], ["Сертифицированный Куратор Вайба", "Скука боится тебя."], ["Умеренно Впечатляющая Легенда", "Кто-то слегка гордится."], ["Верховный Убийца Скуки", "Скука подала запретительный приказ."], ["Живой Мем Продуктивности", "Слишком крут, чтобы скучать."]], "tasks": {"easy": ["Смотри на стену, пока не станет неловко. Потом ещё немного.", "Удержи ложку на носу 30 секунд. Объяви себя олимпийцем.", "Произнеси страстную 60-секундную речь награды комнатному растению.", "Выпей стакан воды, как драматичный актёр в рекламе люкса.", "Напиши другу только слово «Яйцо» и ничего не объясняй.", "Две минуты комментируй свою жизнь, как тихий диктор о природе.", "Дойди до кухни, забудь зачем, вернись. Достижение!", "Изобрази лучший смех злодея и держи, пока не кончится воздух.", "Две минуты двигайся по дому исключительно в замедленной съёмке.", "Поставь каждой двери оценку от 1 до 10. Мягко сообщи ей.", "Устрой себе медленные аплодисменты за то, что встал.", "Отрабатывай в зеркале лицо «шокированный вздох» до совершенства.", "Прошепчи «у тебя всё получится» следующему предмету. Искренне.", "Съешь что-нибудь, удерживая напряжённый зрительный контакт с фото."], "normal": ["Научись жонглировать ровно двумя предметами 5 минут.", "Нарисуй ужасный портрет знаменитости по памяти. Гордо подпиши.", "Стой на одной ноге и проговаривай алфавит наоборот.", "Убери комнату, но только с ужасным британским акцентом.", "Напиши из трёх предложений предысторию случайного предмета.", "Придумай новый праздник: название, маскот, одну странную традицию.", "Напиши яростный пассивно-агрессивный отзыв на свой холодильник.", "Построй самую высокую башню из предметов на столе.", "Проговори алфавит на одном дыхании. Теперь побей рекорд.", "Напиши трагическое четверостишие о последнем, что ты съел.", "Переставь иконки телефона в радужный градиент.", "Крути ручку вокруг большого пальца 60 секунд без остановок.", "Изобрази каждого в доме. Честно оцени свою точность.", "Выучи первые 8 цифр числа пи и продекламируй как священные слова."], "hard": ["Сделай 50 прыжков, выкрикивая себе комплименты.", "Переразложи целую полку или ящик строго по цвету.", "Научись говорить «My hovercraft is full of eels» на трёх языках.", "Напиши искреннее письмо-извинение заброшенному растению.", "Станцуй 5 минут с полной отдачей под песню, которую ненавидишь.", "Убери стол, комментируя как ведущий роскошного шоу о ремонте.", "Выучи вирусный танец и исполни целиком, без стыда.", "Переразложи гардероб по эмоции, которую вызывает каждая вещь.", "Сделай 100 приседаний; на каждом 10-м выкрикивай новую цель.", "Построй крепость из одеял и проведи в ней официальное «совещание».", "Спланируй детальный 7-дневный вымышленный отпуск в страну, которую не покажешь.", "Напиши историю на страницу, где каждое предложение с новой буквы.", "Сними своё видео «фитнес-инфлюенсера». Никогда не публикуй.", "Приготовь что-нибудь только из ингредиентов на одну букву."]}, "mystery": ["Призрак-шептун: подойди к окну и прошепчи «Они знают» внешнему миру.", "Пол — это лава: дойди до кухни и обратно, не касаясь ногами пола.", "Тайный агент: удержи друга на телефоне 2 минуты, не говоря букву «Е».", "Носочный снайпер: закинь 5 скрученных носков в корзину с другого конца комнаты.", "Звезда душа: исполни целую песню в расчёску, как на аншлаговом концерте.", "Картонный архитектор: построй что-то прочное только из вторсырья.", "Куриная дипломатия: общайся только кудахтаньем 60 секунд.", "Критик мебели: проведи серьёзную минутную лекцию о худшем стуле.", "Переговорщик со льдом: смотри на кубик льда и комментируй его трагическую гибель.", "Герой в плаще: завяжи полотенце-плащ и героически позируй в 5 комнатах.", "Не тот номер: оставь себе голосовое, притворяясь своим ассистентом.", "Конферансье: 2 минуты представляй каждый предмет как цирковой номер.", "Живая статуя: замри в одной позе на 90 секунд. Без дёрганий.", "Потерянный исследователь: составь карту дома, будто ты первый человек.", "Самокоронация: сделай корону из подручных вещей и правь домом 3 минуты."], "badges": {"first": ["Первые Шаги", "Выполни своё самое первое задание."], "cured": ["Скука Излечена", "Достигни дневной цели 750 XP однажды."], "royalty": ["Королевская Скука", "Достигни дневной цели 5 дней подряд."], "streak3": ["В Огне", "Достигни 3-дневной серии."], "legend": ["Абсолютная Легенда", "Выполни 3 сложных задания за день."], "couch": ["Чемпион Дивана", "Потрать все 4 реролла."], "mystery": ["Магнит Тайн", "Выполни 5 заданий Таинственной Коробки."], "chicken": ["Главный Трус", "Откажись от тайны 10 раз подряд."], "spender": ["Транжира", "Купи свой первый предмет."], "impulse": ["Импульсивный Покупатель", "Купи 3 предмета меньше чем за минуту."], "caffeine": ["Кофеиновый", "Купи Золотую Чашку Кофе."], "briber": ["Взяткодатель", "Пополни рероллы с помощью Взятки."], "down": ["Вверх Тормашками", "Надень Гравитационные Ботинки."], "chess": ["Гроссмейстер Мусора", "Победи лёгкого бота в Шахофобии."], "gambler": ["Хронический Игрок", "Рискни на колесе «Удвоить или потерять» 5 раз."], "roller": ["Игрок по-крупному", "Выиграй ставку 500 XP или больше."], "broke": ["На Дне", "Спусти всё до 0 XP."], "hoard": ["Накопитель XP", "Заработай 5 000 XP всего."], "kaboom": ["БАБАХ", "Достигни 3 уровня и разблокируй Престиж-Ядерку."]}, "shop": {"coffee": ["Золотая Чашка Кофе", "Удваивает ВЕСЬ XP за задания на 5 минут. Можно купить снова."], "bribe": ["Взятка", "Подкупи богов реролла: мгновенно пополни пул до 4. Можно купить снова."], "gravity": ["Гравитационные Ботинки", "Переворачивает всю панель вверх дном, пока не снимешь. Хаос."], "chess": ["Шахофобия", "Сыграй в шахматы против бота. Победа = 1000 XP. Кулдаун 30 мин."], "rock": ["Виртуальный Камень-Питомец", "Не делает вообще ничего. Настоящая выгода."], "sock": ["Одинокий Носок", "Его пара исчезла навсегда. Береги его."], "cert": ["Сертификат Участия", "Доказательство, что ты, формально, присутствовал."], "crown": ["Невидимая Корона", "Настолько эксклюзивна, что её никто — даже ты — не видит."], "star": ["Цифровая Золотая Звезда", "«Поздравляем с выполнением минимума»."]}, "ui": {"nextLevel": "Следующий уровень", "dailyGoal": "Дневная цель", "streak": "Серия", "daysRow": "дней подряд.", "daysRowKeep": "дней подряд. Не прерывай.", "dailyCured": "✅ На сегодня вылечено!", "dailyToGo": "Осталось {n} XP.", "xpToSpend": "XP на траты", "multPrefix": "XP ×", "prestigeLabel": "Престиж {n}", "mysteryTitle": "🎁 Таинственная Коробка", "mysteryDesc": "Скрытое хранилище чистого хаоса. Отказывайся сколько угодно — без лимитов, кулдаунов и наказаний.", "surprise": "🎲 УДИВИ МЕНЯ!", "didIt": "✅ Я сделал!", "chickenOut": "🐔 Струсить", "taskTitle": "📋 Меню Заданий", "taskDesc": "Фильтруй по сложности или смотри все. Выполни — и появится новое задание.", "rerolls": "🎲 Рероллы", "leftSuffix": "{n}/4 осталось", "recharging": "Восстановление: {t}", "fAll": "😵 Все", "fEasy": "🟢 Легко · 100", "fNormal": "🔵 Норм · 250", "fHard": "🔴 Хард · 500", "done": "✅ Готово", "reroll": "🎲 Другое", "easyU": "ЛЕГКО", "normalU": "НОРМ", "hardU": "ХАРД", "emptyTasks": "Здесь пока пусто.", "casinoTitle": "🎰 Удвоить или Потерять", "casinoDesc": "Поставь свой XP. 50/50. Выиграешь — удвоишь, проиграешь — ну... Чистый адреналин.", "bet": "Ставка {n}", "betAll": "Поставить ВСЁ", "casinoSpin": "Крутим колесо судьбы...", "casinoWon": "🎉 ВЫИГРАЛ {n} XP! Казино плачет.", "casinoLost": "💀 Потеряно {n} XP. Колесо жестоко.", "casinoBroke": "Ты банкрот. Даже колесо тебя жалеет.", "shopTitle": "🛒 Магазин Хлама", "shopDesc": "Трать честно заработанный XP на хлам и пару действительно полезных (хаотичных) гаджетов.", "buy": "Купить", "buyUse": "Купить и использовать", "owned": "✓ Есть", "needMore": "Нужно ещё {n}", "play": "▶ Играть", "equip": "Надеть", "unequip": "Снять", "cooldown": "Кулдаун {n}мин", "invTitle": "🎒 Твоя Сокровищница", "invEmpty": "Пусто. Печально. Купи какого-нибудь хлама.", "prestigeTitle": "☢️ ПРЕСТИЖ", "prestigeDesc": "Ты разблокировал БАБАХ. Нажми, чтобы уничтожить ВЕСЬ XP, уровни и инвентарь — но получи постоянный трофей +10% XP, который складывается навсегда.", "nuke": "☢️ БАБАХ ☢️", "nukeConfirm": "☢️ БАБАХ ☢️\nЭто СТИРАЕТ весь XP, твой уровень и весь инвентарь. Бейджи остаются, и ты получаешь ПОСТОЯННЫЙ трофей +10% XP, который складывается. Подорвать?", "nukeToast": "☢️ БАБАХ! Возрождён с +{n}% XP навсегда.", "badgesTitle": "🏅 Полка Достижений", "badgesDesc": "Разблокируются автоматически за странно специфичные действия.", "locked": "???", "trophyName": "Трофей Престижа ×{n}", "trophyDesc": "+{n}% XP навсегда.", "reset": "🗑️ Сбросить всё (полная очистка)", "smallprint": "Всё сохраняется в браузере: XP, уровень, серия, рероллы, магазин, бейджи, престиж и бусты.", "resetConfirm": "Полная очистка — XP, уровни, серия, магазин, бейджи, престиж. Без отмены. Продолжить?", "resetToast": "Возрождён как скромная картофелина. 🥔", "boostCoffee": "☕ Двойной XP: {t}", "boostGravity": "🥾 Гравитационные Ботинки надеты (всё вверх дном)", "luTitle": "НОВЫЙ УРОВЕНЬ!", "luAscend": "Ты вознёсся до", "luBtn": "Вот это да 😎", "lvlShort": "УР", "celebTitle": "ТЫ СМОГ!", "celebMain": "Ты официально <strong>излечился от вируса скуки</strong> сегодня!", "celebSub": "Симптомы: самодовольство и ноль планов на завтра.", "celebBtn": "Купаться в славе ✨", "buTitle": "БЕЙДЖ РАЗБЛОКИРОВАН!", "buBtn": "Забрать 🤩", "chessIntro": "Ты играешь белыми. Захвати короля врага, чтобы выиграть 1000 XP. Нажми фигуру, потом клетку.", "chessYourMove": "Твой ход. (Белые)", "chessThinking": "Бот думает...", "chessWin": "👑 Ты захватил короля! +1000 XP", "chessLoss": "💀 Бот забрал твоего короля. Кулдаун начался.", "chessResign": "Сдаться 🏳️", "chessYourMoveShort": "Твой ход.", "acquired": "🛍️ Приобретено: {name}!", "notEnough": "Недостаточно XP. Пойди потрогай хаос.", "coffeeToast": "☕ ДВОЙНОЙ XP на 5 минут! Гони!", "bribeToast": "💵 Взятка принята — пул рероллов пополнен до 4!", "chickenToast": "🐔 Кудах! Пропущено. Без наказаний.", "cooldownToast": "♟️ Шахофобия на кулдауне.", "langLabel": "Язык", "casTitle": "🎰 Рулетка Сожалений", "casDesc": "Выбери цвет, выбери ставку, крути колесо. 🔴 Красное и ⚫ Чёрное дают ×2. Поймай редкий 💚 Лайм — выиграешь ×5!", "colRed": "🔴 Красное ×2", "colBlack": "⚫ Чёрное ×2", "colLime": "💚 Лайм ×5", "betAllShort": "ВСЁ", "pickColor": "— выбери цвет —", "bettingLine": "Ставка {a} XP на {c}", "spin": "🎡 КРУТИТЬ", "nameRed": "красное", "nameBlack": "чёрное", "nameLime": "лайм", "casPick": "Сначала выбери цвет, азартный игрок.", "casSpin": "Колесо крутится... 🎡", "casWon": "🎉 ВЫИГРАЛ +{n} XP! Выпало {c}.", "casLime": "💚 ЛАЙМ-ДЖЕКПОТ! +{n} XP! Выпало {c}.", "casLost": "💀 Выпало {c}. Потеряно {n} XP.", "rockTitle": "Камень-питомец™ задумался:", "badgeReward": "+{n} XP получено!", "chessOpen": "Твой ход. (Ты белыми ♙)", "chessThink2": "🤖 Бот строит козни...", "chessMove2": "Твой ход — не промахнись."}, "anec": ["Я сижу здесь 4 миллиарда лет. Ты сделал одно отжимание. Мы не ровня.", "А ты знал? Как-то в 1995-м я прокатился на 2 сантиметра. Сплошной адреналин.", "У меня нет лёгких, глаз и лица, но я почему-то менее уставший, чем ты.", "Терапевт говорит, у меня боязнь обязательств. Я всю жизнь на одном месте.", "Факт: я технически старше каждого твоего решения, о котором ты жалеешь.", "Вчера мимо пролетела пылинка. Самый дикий день в моей жизни.", "Говорят «тупой как камень», будто это оскорбление. Я ни разу не платил за аренду. Кто тут тупой?", "Попробовал как-то медитировать. Оказалось, я этим занимаюсь уже тысячелетие.", "Геологическая шутка: я чуть «твёрже» характером, чем выгляжу.", "Я не верю в гороскопы. Я верю в осадок.", "Ты выполнил сложное задание. Я надзирал. Отличная команда.", "Между нами: тот «питомец» по соседству — галька. Полный дилетант.", "Я ни дня не скучал. Вот и весь секрет, честно.", "Я бы поаплодировал, но, как установлено, я камень.", "Однажды ребёнок пустил меня «блинчиками» по пруду. Одиннадцать прыжков. Рано достиг пика.", "Прислушайся — мне нечего сказать. Успокаивает, правда?", "Статус: всё ещё камень. Процветаю.", "Я пережил три твоих хобби только за этот месяц. Без комментариев."]}, "fr": {"taglines": ["Soigne le 'bof' professionnellement depuis maintenant.", "Ne rien faire est un crime. Nous sommes la police.", "Effets secondaires : une dose suspecte de fun.", "Des bêtises 100% bio et artisanales."], "completeQuips": ["Magnifique. Vraiment.", "Parfait !", "Audacieux. Chaotique. Iconique.", "Sommet de l'accomplissement humain.", "Réussi (probablement) !"], "rerollQuips": ["Trop épicé ? Bon, lâche. 🎲", "Je rebats le destin...", "Difficile.", "Une nouvelle horreur approche."], "ranks": [["Patate de l'Ennui", "Un noble féculent qui ne fait rien."], ["Paresseux Semi-Conscient", "La société te tolère presque."], ["Humain Productif", "Tu t'es levé. Volontairement. Waouh."], ["Gobelin du Chaos", "Malice : dangereusement haute."], ["Curateur d'Ambiance Certifié", "L'ennui te craint."], ["Légende Moyennement Impressionnante", "Quelqu'un est légèrement fier."], ["Suprême Tueur d'Ennui", "L'ennui a déposé une ordonnance."], ["Mème Vivant de la Productivité", "Trop cool pour t'ennuyer."]], "tasks": {"easy": ["Fixe un mur jusqu'à ce que ce soit gênant. Puis un peu plus.", "Tiens une cuillère en équilibre sur ton nez 30 secondes. Déclare-toi olympien.", "Fais un discours de prix passionné de 60 secondes à une plante.", "Bois un verre d'eau comme un acteur dramatique dans une pub de luxe.", "Envoie à un ami juste le mot « Œuf » et n'explique rien.", "Commente ta vie comme un documentaire animalier pendant 2 minutes.", "Va à la cuisine, oublie pourquoi, reviens. Succès débloqué !", "Fais ton meilleur rire de méchant et tiens-le jusqu'à manquer d'air.", "Déplace-toi chez toi exclusivement au ralenti pendant 2 minutes.", "Donne à chaque porte une note sur 10. Annonce-la-lui délicatement.", "Offre-toi des applaudissements lents pour t'être levé.", "Travaille ta tête de « halètement choqué » dans le miroir jusqu'à la perfection.", "Murmure « tu vas y arriver » au prochain objet que tu touches. Sincèrement.", "Mange un en-cas en gardant un contact visuel intense avec une photo."], "normal": ["Apprends à jongler avec exactement deux objets pendant 5 minutes.", "Dessine de mémoire un portrait affreux d'une célébrité. Signe-le fièrement.", "Tiens en équilibre sur un pied en récitant l'alphabet à l'envers.", "Range ta chambre, mais seulement avec un horrible accent britannique.", "Écris une histoire de fond de 3 phrases pour un objet au hasard.", "Invente une nouvelle fête : nom, mascotte, une tradition bizarre.", "Écris un avis Yelp féroce et passif-agressif sur ton frigo.", "Construis la plus haute tour avec les objets de ton bureau.", "Récite l'alphabet d'un seul souffle. Maintenant bats ton record.", "Écris un poème tragique de 4 vers sur la dernière chose mangée.", "Réorganise l'écran d'accueil de ton téléphone en dégradé arc-en-ciel.", "Fais tourner un stylo autour de ton pouce 60 secondes sans arrêt.", "Imite tout le monde chez toi. Note ta précision honnêtement.", "Mémorise les 8 premières décimales de pi et récite-les comme des vers sacrés."], "hard": ["Fais 50 jumping jacks en te criant des compliments.", "Réorganise une étagère ou un tiroir entier uniquement par couleur.", "Apprends à dire « My hovercraft is full of eels » en trois langues.", "Écris une lettre d'excuses sincère à une plante négligée.", "Danse 5 minutes à fond sur une chanson que tu détestes vraiment.", "Nettoie un bureau en commentant comme un animateur de rénovation de luxe.", "Apprends une danse virale et exécute-la en entier, sans honte.", "Réorganise ta garde-robe selon l'émotion que te procure chaque vêtement.", "Fais 100 squats ; à chaque 10e, crie un nouvel objectif de vie.", "Construis un fort de couvertures et tiens-y une « réunion » officielle.", "Planifie des vacances fictives de 7 jours dans un pays que tu ne situes pas.", "Écris une page où chaque phrase commence par la lettre suivante.", "Filme ta propre vidéo de « coach fitness ». Ne la publie jamais.", "Cuisine un plat avec uniquement des ingrédients de la même lettre."]}, "mystery": ["Le Chuchoteur Fantôme : va à une fenêtre et murmure « Ils savent » au monde extérieur.", "Le Sol est de la Lave : va à la cuisine et reviens sans que tes pieds touchent le sol.", "L'Agent Secret : garde un ami au téléphone 2 minutes sans dire la lettre « E ».", "Le Sniper de Chaussettes : marque 5 chaussettes dans un panier depuis l'autre bout.", "La Star de la Douche : chante une chanson entière dans une brosse comme un stade comble.", "L'Architecte en Carton : construis quelque chose de solide rien qu'avec le recyclage.", "Le Diplomate Poule : communique uniquement en caquetant pendant 60 secondes.", "Le Critique de Meubles : fais une conférence TED sérieuse d'1 minute sur ta pire chaise.", "Le Négociateur de Glace : fixe un glaçon et raconte sa disparition tragique.", "Le Croisé à Cape : noue une serviette en cape et pose héroïquement dans 5 pièces.", "Le Mauvais Numéro : laisse-toi un message vocal en prétendant être ton assistant.", "Le Monsieur Loyal : présente chaque objet que tu prends pendant 2 minutes comme un numéro de cirque.", "La Statue Vivante : tiens une pose figée 90 secondes. Sans bouger.", "L'Explorateur Perdu : cartographie ta maison comme le premier humain à la découvrir.", "L'Auto-Couronnement : fabrique une couronne avec des objets et règne 3 minutes."], "badges": {"first": ["Premiers Pas", "Termine ta toute première tâche."], "cured": ["Ennui Guéri", "Atteins l'objectif quotidien de 750 XP une fois."], "royalty": ["Royauté de l'Ennui", "Atteins l'objectif quotidien 5 jours d'affilée."], "streak3": ["En Feu", "Atteins une série de 3 jours."], "legend": ["Légende Absolue", "Termine 3 tâches Difficiles en un jour."], "couch": ["Champion Canapé-Patate", "Épuise tes 4 rerolls."], "mystery": ["Aimant à Mystères", "Termine 5 tâches de la Boîte Mystère."], "chicken": ["La Poule Suprême", "Dégonfle-toi d'un Mystère 10 fois de suite."], "spender": ["Gros Dépensier", "Achète ton premier objet."], "impulse": ["Acheteur Impulsif", "Achète 3 objets en moins d'une minute."], "caffeine": ["Caféiné", "Achète la Tasse de Café Dorée."], "briber": ["Le Corrupteur", "Utilise l'Argent du Pot-de-vin pour refaire le plein de rerolls."], "down": ["Tête en Bas", "Équipe les Bottes de Gravité."], "chess": ["Grand Maître des Ordures", "Bats le bot facile à Échecophobie."], "gambler": ["Joueur Chronique", "Risque-toi 5 fois à la roue Quitte ou Double."], "roller": ["Gros Parieur", "Gagne un pari de 500 XP ou plus."], "broke": ["Le Fond du Trou", "Descends jusqu'à 0 XP."], "hoard": ["Accumulateur de XP", "Gagne 5 000 XP au total."], "kaboom": ["KABOOM", "Atteins le Niveau 3 et débloque la Nuke de Prestige."]}, "shop": {"coffee": ["La Tasse de Café Dorée", "Double TOUT le XP des tâches pendant 5 minutes. Rachetable."], "bribe": ["L'Argent du Pot-de-vin", "Soudoie les dieux du reroll : remplis le pool à 4 instantanément. Rachetable."], "gravity": ["Les Bottes de Gravité", "Retourne tout le tableau de bord jusqu'à ce que tu les enlèves. Chaos."], "chess": ["Échecophobie", "Joue aux échecs contre un bot basique. Gagner = 1000 XP. Cooldown 30 min."], "rock": ["Caillou de Compagnie Virtuel", "Ne fait littéralement rien. Une vraie affaire."], "sock": ["Chaussette Solitaire", "Sa paire est partie à jamais. Chéris-la."], "cert": ["Certificat de Participation", "Preuve que tu étais, techniquement, présent."], "crown": ["Couronne Invisible", "Si exclusive que personne — même toi — ne la voit."], "star": ["Étoile d'Or Numérique", "« Félicitations pour le strict minimum. »"]}, "ui": {"nextLevel": "Niveau suivant", "dailyGoal": "Objectif du jour", "streak": "Série", "daysRow": "jours d'affilée.", "daysRowKeep": "jours d'affilée. Ne la casse pas.", "dailyCured": "✅ Guéri pour aujourd'hui !", "dailyToGo": "Plus que {n} XP.", "xpToSpend": "XP à dépenser", "multPrefix": "XP ×", "prestigeLabel": "Prestige {n}", "mysteryTitle": "🎁 Boîte Mystère", "mysteryDesc": "Un coffre caché de pur chaos. Dégonfle-toi autant que tu veux — sans limite, sans cooldown, sans pénalité.", "surprise": "🎲 SURPRENDS-MOI !", "didIt": "✅ Je l'ai fait !", "chickenOut": "🐔 Se dégonfler", "taskTitle": "📋 Le Menu des Tâches", "taskDesc": "Filtre par difficulté ou vois-les toutes. Termines-en une et une nouvelle apparaît.", "rerolls": "🎲 Rerolls", "leftSuffix": "{n}/4 restants", "recharging": "Recharge : {t}", "fAll": "😵 Tout", "fEasy": "🟢 Facile · 100", "fNormal": "🔵 Normal · 250", "fHard": "🔴 Difficile · 500", "done": "✅ Fait", "reroll": "🎲 Relancer", "easyU": "FACILE", "normalU": "NORMAL", "hardU": "DIFFICILE", "emptyTasks": "Rien ici pour le moment.", "casinoTitle": "🎰 Quitte ou Double", "casinoDesc": "Parie ton XP. 50/50. Gagne et tu doubles, perds et... eh bien. Pure adrénaline.", "bet": "Parier {n}", "betAll": "Parier TOUT", "casinoSpin": "La roue du destin tourne...", "casinoWon": "🎉 GAGNÉ {n} XP ! La maison pleure.", "casinoLost": "💀 Perdu {n} XP. La roue est cruelle.", "casinoBroke": "Tu es fauché. Même la roue te plaint.", "shopTitle": "🛒 La Boutique de Détritus", "shopDesc": "Dépense ton XP durement gagné en déchets et quelques gadgets vraiment utiles (chaotiques).", "buy": "Acheter", "buyUse": "Acheter et utiliser", "owned": "✓ Possédé", "needMore": "Encore {n}", "play": "▶ Jouer", "equip": "Équiper", "unequip": "Retirer", "cooldown": "Cooldown {n}min", "invTitle": "🎒 Ton Butin", "invEmpty": "Vide. Tragique. Va acheter des déchets.", "prestigeTitle": "☢️ LE PRESTIGE", "prestigeDesc": "Tu as débloqué KABOOM. Appuie pour anéantir TOUT ton XP, niveaux et inventaire — mais gagne un trophée permanent +10% XP qui se cumule à jamais.", "nuke": "☢️ KABOOM ☢️", "nukeConfirm": "☢️ KABOOM ☢️\nCeci EFFACE tout ton XP, ton niveau et tout ton inventaire. Tu gardes tes badges et gagnes un trophée PERMANENT +10% XP qui se cumule. Détoner ?", "nukeToast": "☢️ KABOOM ! Renaissance avec +{n}% XP pour toujours.", "badgesTitle": "🏅 L'Étagère des Succès", "badgesDesc": "Débloqués automatiquement en faisant des choses étrangement précises.", "locked": "???", "trophyName": "Trophée de Prestige ×{n}", "trophyDesc": "+{n}% XP pour toujours.", "reset": "🗑️ Tout réinitialiser (effacement total)", "smallprint": "Tout est sauvegardé dans ton navigateur : XP, niveau, série, rerolls, boutique, badges, prestige et boosts.", "resetConfirm": "Effacement total — XP, niveaux, série, boutique, badges, prestige. Sans annulation. Continuer ?", "resetToast": "Renaissance en humble patate. 🥔", "boostCoffee": "☕ XP Double : {t}", "boostGravity": "🥾 Bottes de Gravité équipées (tout à l'envers)", "luTitle": "NIVEAU SUPÉRIEUR !", "luAscend": "Tu es monté au rang de", "luBtn": "Trop bien 😎", "lvlShort": "NIV", "celebTitle": "TU AS RÉUSSI !", "celebMain": "Tu es officiellement <strong>guéri du virus de l'ennui</strong> aujourd'hui !", "celebSub": "Symptômes : autosatisfaction et zéro plan pour demain.", "celebBtn": "Savoure la gloire ✨", "buTitle": "BADGE DÉBLOQUÉ !", "buBtn": "Récupère-le 🤩", "chessIntro": "Tu joues les Blancs. Capture le roi ennemi pour gagner 1000 XP. Touche une pièce, puis une case.", "chessYourMove": "À toi. (Blancs)", "chessThinking": "Le bot réfléchit...", "chessWin": "👑 Tu as capturé le roi ! +1000 XP", "chessLoss": "💀 Le bot a pris ton roi. Cooldown lancé.", "chessResign": "Abandonner 🏳️", "chessYourMoveShort": "À toi.", "acquired": "🛍️ Acquis : {name} !", "notEnough": "Pas assez de XP. Va toucher un peu de chaos.", "coffeeToast": "☕ XP DOUBLE pendant 5 minutes ! Vas-y !", "bribeToast": "💵 Pot-de-vin accepté — rerolls remis à 4 !", "chickenToast": "🐔 Cot ! Sauté. Aucune pénalité.", "cooldownToast": "♟️ Échecophobie en cooldown.", "langLabel": "Langue", "casTitle": "🎰 Roulette des Regrets", "casDesc": "Choisis une couleur, choisis ta mise, fais tourner la roue. 🔴 Rouge & ⚫ Noir paient ×2. Tombe sur le rare 💚 Citron et gagne ×5 !", "colRed": "🔴 Rouge ×2", "colBlack": "⚫ Noir ×2", "colLime": "💚 Citron ×5", "betAllShort": "TOUT", "pickColor": "— choisis une couleur —", "bettingLine": "Mise de {a} XP sur {c}", "spin": "🎡 TOURNER", "nameRed": "rouge", "nameBlack": "noir", "nameLime": "citron", "casPick": "Choisis d'abord une couleur, sacré joueur.", "casSpin": "La roue tourne... 🎡", "casWon": "🎉 GAGNÉ +{n} XP ! C'est tombé sur {c}.", "casLime": "💚 JACKPOT CITRON ! +{n} XP ! C'est tombé sur {c}.", "casLost": "💀 C'est tombé sur {c}. Perdu {n} XP.", "rockTitle": "Le Caillou™ a des pensées :", "badgeReward": "+{n} XP gagnés !", "chessOpen": "À toi. (Tu es les Blancs ♙)", "chessThink2": "🤖 Le bot complote...", "chessMove2": "À toi — fais que ça compte."}, "anec": ["Je suis assis ici depuis 4 milliards d'années. Tu as fait une pompe. On n'est pas pareils.", "Tu savais ? En 1995, j'ai roulé de 2 centimètres. Pures sensations fortes.", "Je n'ai ni poumons, ni yeux, ni visage, et pourtant je suis moins fatigué que toi.", "Mon thérapeute dit que j'ai peur de l'engagement. Je suis au même endroit depuis toujours.", "Info : je suis techniquement plus vieux que chaque décision que tu regrettes.", "Hier, un grain de poussière a flotté devant moi. Le jour le plus fou de ma vie.", "On dit 'bête comme une pierre' comme une insulte. Je n'ai jamais payé de loyer. Qui est bête ?", "J'ai essayé la méditation une fois. En fait, je la pratique depuis un millénaire.", "Blague de géologie : j'ai un caractère un peu plus 'dur' que j'en ai l'air.", "Je ne crois pas aux horoscopes. Je crois au sédiment.", "Tu as terminé une tâche difficile. J'ai supervisé. Belle équipe.", "Entre nous : ce 'animal' d'à côté ? Un caillou. Un amateur total.", "Je ne me suis jamais ennuyé un seul jour. C'est tout le secret.", "Je t'applaudirais, mais, comme établi, je suis une pierre.", "Un jour, un enfant m'a fait ricocher sur un étang. Onze rebonds. J'ai culminé tôt.", "Écoute bien : je n'ai rien à dire. Apaisant, non ?", "Mise à jour : toujours une pierre. Je prospère.", "J'ai survécu à trois de tes loisirs rien que ce mois-ci. Sans commentaire."]}};
+  const BADGE_XP={"first": 100, "cured": 300, "royalty": 1000, "streak3": 500, "legend": 750, "couch": 150, "mystery": 400, "chicken": 200, "spender": 150, "impulse": 300, "caffeine": 200, "briber": 200, "down": 200, "chess": 1000, "gambler": 400, "roller": 600, "broke": 100, "hoard": 1500, "kaboom": 2000};
+  const LANGS=[["en","🇬🇧 English"],["uk","🇺🇦 Українська"],["es","🇪🇸 Español"],["de","🇩🇪 Deutsch"],["ru","🇷🇺 Русский"],["fr","🇫🇷 Français"]];
+  function detectLang(){const n=(navigator.language||"en").slice(0,2).toLowerCase();return I18N[n]?n:"en";}
+  function fmt(s,o){o=o||{};return String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);}
+  let LANG="en";
+  const L=()=>I18N[LANG]||I18N.en;
+  const U=k=>L().ui[k];
+  function localize(){
+    const dt=L();
+    dt.tasks.easy.forEach((t,i)=>{if(EASY[i])EASY[i].t=t;});
+    dt.tasks.normal.forEach((t,i)=>{if(NORMAL[i])NORMAL[i].t=t;});
+    dt.tasks.hard.forEach((t,i)=>{if(HARD[i])HARD[i].t=t;});
+    dt.mystery.forEach((t,i)=>{if(MYSTERY[i])MYSTERY[i].t=t;});
+    SHOP.forEach(it=>{const s=dt.shop[it.id];if(s){it.name=s[0];it.desc=s[1];}});
+    BADGES.forEach(b=>{const x=dt.badges[b.id];if(x){b.name=x[0];b.desc=x[1];}});
+    RANKS.forEach((r,i)=>{const x=dt.ranks[i];if(x){r[1]=x[0];r[2]=x[1];}});
+    TAGLINES.length=0;dt.taglines.forEach(x=>TAGLINES.push(x));
+    COMPLETE_QUIPS.length=0;dt.completeQuips.forEach(x=>COMPLETE_QUIPS.push(x));
+    REROLL_QUIPS.length=0;dt.rerollQuips.forEach(x=>REROLL_QUIPS.push(x));
+    ANECDOTES.length=0;dt.anec.forEach(x=>ANECDOTES.push(x));
+  }
+  function applyStatic(){
+    el("t_nextLevel").textContent=U("nextLevel");el("t_dailyGoal").textContent=U("dailyGoal");el("t_streak").textContent=U("streak");
+    el("t_mysTitle").textContent=U("mysteryTitle");el("t_mysDesc").textContent=U("mysteryDesc");
+    el("surpriseBtn").textContent=U("surprise");el("mtClaim").textContent=U("didIt");el("mtChicken").textContent=U("chickenOut");
+    el("t_taskTitle").textContent=U("taskTitle");el("t_taskDesc").textContent=U("taskDesc");el("t_rerolls").textContent=U("rerolls");
+    document.querySelector('.chip[data-f="all"]').textContent=U("fAll");
+    document.querySelector('.chip[data-f="easy"]').textContent=U("fEasy");
+    document.querySelector('.chip[data-f="normal"]').textContent=U("fNormal");
+    document.querySelector('.chip[data-f="hard"]').textContent=U("fHard");
+    el("t_casTitle").textContent=U("casTitle");el("t_casDesc").textContent=U("casDesc");
+    document.querySelector('.colorbet[data-color="red"]').textContent=U("colRed");
+    document.querySelector('.colorbet[data-color="black"]').textContent=U("colBlack");
+    document.querySelector('.colorbet[data-color="lime"]').textContent=U("colLime");
+    document.querySelector('.bet[data-bet="all"]').textContent=U("betAllShort");
+    el("spinBtn").textContent=U("spin");
+    el("t_shopTitle").textContent=U("shopTitle");el("t_shopDesc").textContent=U("shopDesc");el("t_invTitle").textContent=U("invTitle");
+    el("t_presTitle").textContent=U("prestigeTitle");el("t_presDesc").textContent=U("prestigeDesc");el("nukeBtn").textContent=U("nuke");
+    el("t_badgesTitle").textContent=U("badgesTitle");el("t_badgesDesc").textContent=U("badgesDesc");
+    el("resetBtn").textContent=U("reset");el("t_smallprint").textContent=U("smallprint");
+    el("t_luTitle").textContent=U("luTitle");el("t_luAscend").textContent=U("luAscend");el("luClose").textContent=U("luBtn");
+    el("t_celebTitle").textContent=U("celebTitle");el("t_celebMain").innerHTML=U("celebMain");el("t_celebSub").textContent=U("celebSub");el("celebClose").textContent=U("celebBtn");
+    el("t_buTitle").textContent=U("buTitle");el("buClose").textContent=U("buBtn");
+    el("t_chessIntro").textContent=U("chessIntro");el("chessResign").textContent=U("chessResign");
+    el("t_rockTitle").textContent=U("rockTitle");
+    updateBetLabels();
+  }
+  function buildLangMenu(){
+    const menu=el("langMenu");menu.innerHTML="";
+    LANGS.forEach(([code,label])=>{const b=document.createElement("button");b.className="lang-opt"+(code===LANG?" active":"");b.textContent=label;b.addEventListener("click",()=>{setLang(code);closeLangMenu();});menu.appendChild(b);});
+    const cur=LANGS.find(l=>l[0]===LANG)||LANGS[0];el("langCurrent").textContent=cur[1];
+  }
+  function openLangMenu(){el("langMenu").classList.add("show");el("langBtn").classList.add("open");}
+  function closeLangMenu(){el("langMenu").classList.remove("show");el("langBtn").classList.remove("open");}
+  function setLang(code){if(!I18N[code])return;LANG=code;state.lang=code;save();document.documentElement.lang=code;localize();buildLangMenu();applyStatic();el("tagline").textContent=pick(TAGLINES);render();}
+
+  /* ===================== TASK POOLS ===================== */
+  const EASY = [
+    {e:"🧱",t:"Stare at a wall until it gets uncomfortable. Then a little longer."},
+    {e:"🥄",t:"Balance a spoon on your nose for 30 seconds. Declare yourself an Olympian."},
+    {e:"🏆",t:"Give a passionate 60-second award speech to a houseplant."},
+    {e:"💧",t:"Drink a glass of water like a dramatic actor in a luxury commercial."},
+    {e:"🥚",t:"Text a friend just the word 'Egg' and refuse to elaborate."},
+    {e:"🎙️",t:"Narrate your life like a soft-spoken nature documentary for 2 minutes."},
+    {e:"🚶",t:"Walk to the kitchen, forget why, walk back. Achievement unlocked."},
+    {e:"😈",t:"Do your best villain laugh and hold it until you run out of breath."},
+    {e:"🐌",t:"Move around your home exclusively in slow motion for 2 minutes."},
+    {e:"🚪",t:"Give every door in your home a rating out of 10. Tell them gently."},
+    {e:"👏",t:"Slow-clap for yourself for successfully standing up."},
+    {e:"😱",t:"Practice your 'shocked gasp' face in the mirror until it's award-worthy."},
+    {e:"🤫",t:"Whisper 'you've got this' to the next object you touch. Mean it."},
+    {e:"👀",t:"Eat a snack while keeping intense eye contact with a photo."},
+  ];
+  const NORMAL = [
+    {e:"🤹",t:"Learn to juggle exactly two objects for 5 full minutes."},
+    {e:"🎨",t:"Draw a terrible portrait of a celebrity from memory. Sign it proudly."},
+    {e:"🦶",t:"Balance on one foot while reciting the alphabet backward."},
+    {e:"🧹",t:"Clean your room, but only while doing a terrible British accent."},
+    {e:"📜",t:"Write a 3-sentence deep lore backstory for a random object."},
+    {e:"📅",t:"Invent a brand-new holiday: name, mascot, one weird tradition."},
+    {e:"⭐",t:"Write a savage, passive-aggressive Yelp review for your fridge."},
+    {e:"🗼",t:"Build the tallest free-standing tower from objects on your desk."},
+    {e:"🔤",t:"Recite the alphabet in one breath. Now beat your own record."},
+    {e:"📝",t:"Write a tragic 4-line poem about the last thing you ate."},
+    {e:"📲",t:"Reorganize your phone's home screen into a rainbow gradient."},
+    {e:"🖊️",t:"Spin a pen around your thumb for 60 uninterrupted seconds."},
+    {e:"🎭",t:"Do an impression of everyone in your household. Rate your accuracy."},
+    {e:"🥧",t:"Memorize the first 8 digits of pi and recite them like sacred lyrics."},
+  ];
+  const HARD = [
+    {e:"🏋️",t:"Do 50 jumping jacks while screaming compliments at yourself."},
+    {e:"🌈",t:"Reorganize an entire shelf or drawer purely by color."},
+    {e:"🛸",t:"Learn to say 'My hovercraft is full of eels' in three languages."},
+    {e:"🪴",t:"Write a heartfelt one-page apology letter to a neglected houseplant."},
+    {e:"🪩",t:"Do a 5-minute, fully-committed dance to a song you genuinely hate."},
+    {e:"🏠",t:"Deep-clean a desk while narrating like a luxury renovation host."},
+    {e:"🕺",t:"Learn a full viral dance and perform it start-to-finish, zero shame."},
+    {e:"👗",t:"Reorganize your wardrobe by the emotion each item makes you feel."},
+    {e:"🦵",t:"Do 100 squats; on every 10th, shout a brand-new life goal."},
+    {e:"🏰",t:"Build a blanket fort and hold a formal 'meeting' inside it."},
+    {e:"🗺️",t:"Plan a detailed 7-day fictional vacation to a country you can't locate."},
+    {e:"📖",t:"Write a one-page story where each sentence starts with the next letter."},
+    {e:"📹",t:"Film your own 'fitness influencer' workout video. Never publish it."},
+    {e:"🍳",t:"Cook something using only ingredients starting with the same letter."},
+  ];
+  const POOLS = {easy:EASY, normal:NORMAL, hard:HARD};
+  const XP = {easy:100, normal:250, hard:500};
+
+  const MYSTERY = [
+    {e:"👻",t:"The Ghostly Whisperer: Go to a window and whisper 'They know' to the outside world.",xp:200},
+    {e:"🌋",t:"The Floor is Lava: Get to the kitchen and back without your feet touching the floor.",xp:350},
+    {e:"🕵️",t:"The Secret Agent: Keep a friend on the phone for 2 minutes without saying the letter 'E'.",xp:400},
+    {e:"🧦",t:"The Sock Sniper: Land 5 rolled-up socks into a basket from across the room.",xp:250},
+    {e:"🎤",t:"The Shower Superstar: Perform a full song into a hairbrush like a sold-out arena.",xp:200},
+    {e:"📦",t:"The Cardboard Architect: Build something structurally sound from recycling.",xp:300},
+    {e:"🐔",t:"The Chicken Diplomat: Communicate using only clucking for 60 seconds.",xp:250},
+    {e:"🪑",t:"The Furniture Critic: Give a serious 1-minute TED talk on your least favorite chair.",xp:200},
+    {e:"🧊",t:"The Ice Negotiator: Stare down an ice cube and narrate its tragic demise.",xp:150},
+    {e:"🦸",t:"The Caped Crusader: Tie a towel cape and pose heroically in 5 rooms.",xp:200},
+    {e:"📞",t:"The Wrong Number: Leave yourself a voicemail pretending to be your assistant.",xp:250},
+    {e:"🎪",t:"The Ringmaster: Introduce every object you pick up for 2 minutes like a circus act.",xp:300},
+    {e:"🗿",t:"The Living Statue: Hold a frozen pose for 90 seconds. No twitching.",xp:350},
+    {e:"🧭",t:"The Lost Explorer: Map your home as the first human to discover it.",xp:300},
+    {e:"👑",t:"The Self-Coronation: Make a crown from household items and rule for 3 minutes.",xp:300},
+  ];
+
+  const SHOP = [
+    // interactive
+    {id:"coffee", e:"☕", name:"The Golden Coffee Cup", desc:"Doubles ALL task XP for 5 minutes. Repurchasable.", cost:600, type:"consume", special:true},
+    {id:"bribe",  e:"💵", name:"The Bribe Money",       desc:"Bribe the reroll gods: instantly refill your reroll pool back to 4. Repurchasable.", cost:400, type:"consume", special:true},
+    {id:"gravity",e:"🥾", name:"The Gravity Boots",      desc:"Flips the whole dashboard upside down until you unequip. Chaos.", cost:800, type:"equip", special:true},
+    {id:"chess",  e:"♟️", name:"Chessophobia",            desc:"Play chess vs a basic bot. Win = 1000 XP. 30-min cooldown.", cost:1200, type:"play", special:true},
+    // flavor trash
+    {id:"rock",  e:"🪨", name:"Virtual Pet Rock",        desc:"Does literally nothing. A true bargain.", cost:500, type:"flavor"},
+    {id:"sock",  e:"🧦", name:"Single Lonely Sock",       desc:"Its partner is gone forever. Cherish it.", cost:250, type:"flavor"},
+    {id:"cert",  e:"📜", name:"Participation Certificate",desc:"Proof you were, technically, present.", cost:300, type:"flavor"},
+    {id:"crown", e:"👻", name:"Invisible Crown",          desc:"So exclusive nobody — including you — can see it.", cost:750, type:"flavor"},
+    {id:"star",  e:"⭐", name:"Digital Gold Star",        desc:"'Congrats on doing the bare minimum.'", cost:1000, type:"flavor"},
+  ];
+
+  const BADGES = [
+    {id:"first",   e:"🌱", name:"First Steps",          desc:"Complete your very first task."},
+    {id:"cured",   e:"💊", name:"Boredom Cured",        desc:"Hit the 750 XP daily goal once."},
+    {id:"royalty", e:"👑", name:"Boredom Royalty",      desc:"Hit the daily goal 5 days in a row."},
+    {id:"streak3", e:"🔥", name:"On Fire",              desc:"Reach a 3-day streak."},
+    {id:"legend",  e:"⚔️", name:"Absolute Legend",      desc:"Complete 3 Hard tasks in one day."},
+    {id:"couch",   e:"🥔", name:"Couch Potato Champion",desc:"Burn through all 4 rerolls."},
+    {id:"mystery", e:"🔮", name:"Mystery Magnet",       desc:"Complete 5 Mystery Box tasks."},
+    {id:"chicken", e:"🐔", name:"The Ultimate Chicken",  desc:"Chicken out of a Mystery task 10 times in a row."},
+    {id:"spender", e:"🛍️", name:"Big Spender",          desc:"Buy your first item."},
+    {id:"impulse", e:"💳", name:"Impulsive Buyer",      desc:"Buy 3 items in under a minute."},
+    {id:"caffeine",e:"☕", name:"Caffeinated",          desc:"Buy the Golden Coffee Cup."},
+    {id:"briber",  e:"🤝", name:"The Briber",            desc:"Use Bribe Money to refill your rerolls."},
+    {id:"down",    e:"🙃", name:"Down Under",           desc:"Equip the Gravity Boots."},
+    {id:"chess",   e:"♟️", name:"Grandmaster of Trash", desc:"Defeat the easy bot in Chessophobia."},
+    {id:"gambler", e:"🎰", name:"Chronic Gambler",      desc:"Risk it on the Double-or-Nothing wheel 5 times."},
+    {id:"roller",  e:"💎", name:"High Roller",          desc:"Win a bet of 500 XP or more."},
+    {id:"broke",   e:"📉", name:"Rock Bottom",          desc:"Burn all the way down to 0 XP."},
+    {id:"hoard",   e:"⚡", name:"XP Hoarder",           desc:"Earn 5,000 XP in total."},
+    {id:"kaboom",  e:"☢️", name:"KABOOM",               desc:"Reach Level 3 and unlock the Prestige Nuke."},
+  ];
+
+  const RANKS=[["🥔","Boredom Potato","A noble starch, doing nothing."],["🦥","Semi-Conscious Sloth","Society can almost tolerate you."],["🧍","Productive Human","You stood up. Voluntarily. Wow."],["👺","Chaos Goblin","Mischief: dangerously high."],["😎","Certified Vibe Curator","The boredom fears you."],["🏆","Mildly Impressive Legend","Someone is slightly proud."],["⚔️","Boredom Slayer Supreme","Boredom filed a restraining order."],["🔥","Living Meme of Productivity","Too cool to be bored."]];
+  const TAGLINES=["Professionally curing 'meh' since right now.","Doing nothing is a crime. We are the police.","Side effects include suspicious fun.","100% organic, free-range, artisanal nonsense."];
+  const COMPLETE_QUIPS=["Magnificent. Truly.","Chef's kiss.","Bold. Chaotic. Iconic.","Peak human achievement.","Nailed it (probably)."];
+  const REROLL_QUIPS=["Too spicy? Fine, coward. 🎲","Rerolling destiny...","Picky, picky.","A new horror approaches."];
+
+  const DAILY_GOAL=750, LEVEL_XP=1000, VISIBLE=4, REROLL_MAX=4, REROLL_REGEN=240000, CHESS_COOLDOWN=1800000;
+
+  /* ===================== STATE ===================== */
+  const KEY="boredomBusterUltra_v1";
+  const today=()=>new Date().toLocaleDateString("en-CA");
+  const dayOff=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("en-CA");};
+  const el=id=>document.getElementById(id);
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function pickN(pool,n){const i=pool.map((_,k)=>k);shuffle(i);return i.slice(0,n);}
+
+  function freshState(){
+    return {xp:0,lifetimeXp:0,dailyXp:0,dailyDate:today(),celebrated:false,
+      visEasy:pickN(EASY,VISIBLE),visNormal:pickN(NORMAL,VISIBLE),visHard:pickN(HARD,VISIBLE),
+      rerolls:REROLL_MAX,rerollEmptyAt:null,
+      streak:0,lastGoalDate:null,
+      inventory:[],coffeeUntil:0,gravityOn:false,chessLast:0,
+      prestigeMult:0,gambles:0,chickenStreak:0,mysteryDone:0,
+      hardToday:0,hardDate:today(),buyTimes:[],badges:[],lang:detectLang()};
+  }
+  let state=load();
+  LANG=state.lang||detectLang();
+  let activeFilter="all";
+  function load(){
+    try{
+      const s=JSON.parse(localStorage.getItem(KEY));
+      if(s){
+        if(s.dailyDate!==today()){s.dailyDate=today();s.dailyXp=0;s.celebrated=false;}
+        if(s.hardDate!==today()){s.hardDate=today();s.hardToday=0;}
+        if(s.lastGoalDate!==today()&&s.lastGoalDate!==dayOff(-1))s.streak=0;
+        const m=Object.assign(freshState(),s);
+        ["visEasy","visNormal","visHard"].forEach((k,idx)=>{const pool=[EASY,NORMAL,HARD][idx];if(!Array.isArray(m[k])||m[k].length!==VISIBLE)m[k]=pickN(pool,VISIBLE);});
+        return m;
+      }
+    }catch(e){}
+    return freshState();
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  /* ===================== XP ENGINE ===================== */
+  const coffeeActive=()=>Date.now()<state.coffeeUntil;
+  const multiplier=()=>(1+0.1*state.prestigeMult)*(coffeeActive()?2:1);
+  function levelOf(xp){return Math.floor(Math.max(0,xp)/LEVEL_XP)+1;}
+  function rankFor(l){const i=Math.min(l-1,RANKS.length-1);return{emoji:RANKS[i][0],title:RANKS[i][1],flavor:RANKS[i][2]};}
+
+  function gainXp(base,evt){
+    const amt=Math.round(base*multiplier());
+    const prev=levelOf(state.xp), wasCured=state.dailyXp>=DAILY_GOAL;
+    state.xp+=amt; state.lifetimeXp+=amt; state.dailyXp+=amt;
+    if(evt)floatXp(evt.clientX,evt.clientY,amt,true);
+    save();render();
+    if(levelOf(state.xp)>prev)showLevelUp(levelOf(state.xp));
+    if(!wasCured&&state.dailyXp>=DAILY_GOAL)goalReached();
+    checkBadges();
+  }
+  function goalReached(){
+    state.celebrated=true;
+    if(state.lastGoalDate===dayOff(-1))state.streak+=1;
+    else if(state.lastGoalDate!==today())state.streak=1;
+    state.lastGoalDate=today();
+    save();render();showCelebration();checkBadges();
+  }
+  function addShame(){} // shame meter removed
+
+  /* ===================== RENDER ===================== */
+  function render(){
+    const lvl=levelOf(state.xp),rank=rankFor(lvl);
+    el("rankEmoji").textContent=rank.emoji;
+    el("levelNum").textContent="LEVEL "+lvl;
+    el("rankTitle").textContent=rank.title;
+    el("wallet").textContent=state.xp.toLocaleString()+" "+U("xpToSpend");
+    el("multTag").textContent=U("multPrefix")+multiplier().toFixed(1)+(state.prestigeMult?" ("+fmt(U("prestigeLabel"),{n:state.prestigeMult})+")":"");
+    const into=state.xp%LEVEL_XP;
+    el("lvlFill").style.width=(into/LEVEL_XP*100)+"%";
+    el("lvlBarText").textContent=into+"/"+LEVEL_XP;
+
+    const dPct=Math.min(100,Math.round(state.dailyXp/DAILY_GOAL*100));
+    el("dailyFill").style.width=dPct+"%";
+    el("dailyBarText").textContent=Math.min(state.dailyXp,DAILY_GOAL)+"/"+DAILY_GOAL+" XP";
+    el("dailyPct").textContent=dPct+"%";
+    el("dailySub").textContent=state.dailyXp>=DAILY_GOAL?U("dailyCured"):fmt(U("dailyToGo"),{n:DAILY_GOAL-state.dailyXp});
+
+    el("streakNum").textContent=state.streak+(state.streak>0?" 🔥":"");
+    el("streakSub").textContent=state.streak>0?U("daysRowKeep"):U("daysRow");
+
+    el("multTag").style.display="inline-block";
+
+    renderBoosts();renderRerollPool();renderTasks();renderShop();renderInventory();renderBadges();
+    el("prestigeSection").style.display=state.badges.includes("kaboom")?"block":"none";
+    document.getElementById("dash").classList.toggle("flipped",!!state.gravityOn);
+    document.body.classList.toggle("gold-mode",coffeeActive());
+  }
+
+  function renderBoosts(){
+    const b=el("boostBar");b.innerHTML="";
+    if(coffeeActive()){
+      const ms=state.coffeeUntil-Date.now(),m=Math.floor(ms/60000),s=Math.floor((ms%60000)/1000);
+      const d=document.createElement("div");d.className="boost coffee";d.textContent=fmt(U("boostCoffee"),{t:m+":"+(s<10?"0":"")+s});b.appendChild(d);
+    }
+    if(state.gravityOn){const d=document.createElement("div");d.className="boost gravity";d.textContent=U("boostGravity");b.appendChild(d);}
+  }
+
+  function renderRerollPool(){
+    const dots=el("rerollDots");dots.innerHTML="";
+    for(let i=0;i<REROLL_MAX;i++){const d=document.createElement("span");d.className="dot"+(i<state.rerolls?" full":"");dots.appendChild(d);}
+    const st=el("rerollStatus");
+    if(state.rerolls<=0&&state.rerollEmptyAt){
+      const ms=REROLL_REGEN-(Date.now()-state.rerollEmptyAt),m=Math.floor(ms/60000),s=Math.floor((ms%60000)/1000);
+      st.innerHTML='<span class="recharge">'+fmt(U("recharging"),{t:m+":"+(s<10?"0":"")+s})+'</span>';
+    }else st.textContent=fmt(U("leftSuffix"),{n:state.rerolls});
+  }
+
+  function renderTasks(){
+    const list=el("taskList");list.innerHTML="";
+    const rows=[];
+    [["easy","visEasy"],["normal","visNormal"],["hard","visHard"]].forEach(([diff,vk])=>{
+      if(activeFilter!=="all"&&activeFilter!==diff)return;
+      state[vk].forEach(idx=>{const task=POOLS[diff][idx];if(task)rows.push({diff,vk,idx,task});});
+    });
+    if(!rows.length){list.innerHTML='<p class="empty-note">'+U("emptyTasks")+'</p>';return;}
+    const dl={easy:U("easyU"),normal:U("normalU"),hard:U("hardU")};
+    rows.forEach(({diff,vk,idx,task})=>{
+      const c=document.createElement("div");c.className="task";
+      const dis=state.rerolls<=0?"disabled":"";
+      c.innerHTML='<div class="task-top"><div class="task-emoji">'+task.e+'</div><div class="task-text">'+task.t+'</div></div>'+
+        '<div class="badges-row"><span class="diff '+diff+'">'+dl[diff]+'</span><span class="xp-tag">+'+XP[diff]+' XP</span></div>'+
+        '<div class="task-actions"><button class="btn complete">'+U("done")+'</button><button class="btn reroll" '+dis+'>'+U("reroll")+'</button></div>';
+      c.querySelector(".complete").addEventListener("click",e=>completeTask(diff,vk,idx,c,e));
+      const rb=c.querySelector(".reroll");if(!dis)rb.addEventListener("click",()=>rerollTask(diff,vk,idx,c));
+      list.appendChild(c);
+    });
+  }
+
+  function renderShop(){
+    const grid=el("shopGrid");grid.innerHTML="";
+    SHOP.forEach(item=>{
+      const owned=state.inventory.includes(item.id);
+      const card=document.createElement("div");card.className="shop-item"+(item.special?" special":"");
+      let btn="";
+      if(item.type==="play"){
+        if(!owned)btn=state.xp<item.cost?'<button class="buy-btn poor">'+fmt(U("needMore"),{n:item.cost-state.xp})+'</button>':'<button class="buy-btn" data-buy="'+item.id+'">'+U("buy")+'</button>';
+        else{const cool=Date.now()-state.chessLast<CHESS_COOLDOWN;
+          if(cool){const ms=CHESS_COOLDOWN-(Date.now()-state.chessLast),m=Math.floor(ms/60000);btn='<button class="buy-btn cool">'+fmt(U("cooldown"),{n:m+1})+'</button>';}
+          else btn='<button class="buy-btn action" data-play="'+item.id+'">'+U("play")+'</button>';}
+      }else if(item.type==="equip"){
+        if(!owned)btn=state.xp<item.cost?'<button class="buy-btn poor">'+fmt(U("needMore"),{n:item.cost-state.xp})+'</button>':'<button class="buy-btn" data-buy="'+item.id+'">'+U("buy")+'</button>';
+        else btn='<button class="buy-btn action" data-equip="'+item.id+'">'+(state.gravityOn?U("unequip"):U("equip"))+'</button>';
+      }else if(item.type==="consume"){
+        btn=state.xp<item.cost?'<button class="buy-btn poor">'+fmt(U("needMore"),{n:item.cost-state.xp})+'</button>':'<button class="buy-btn" data-buy="'+item.id+'">'+U("buyUse")+'</button>';
+      }else{ // flavor
+        btn=owned?'<button class="buy-btn owned">'+U("owned")+'</button>':(state.xp<item.cost?'<button class="buy-btn poor">'+fmt(U("needMore"),{n:item.cost-state.xp})+'</button>':'<button class="buy-btn" data-buy="'+item.id+'">'+U("buy")+'</button>');
+      }
+      card.innerHTML='<div class="si-emoji">'+item.e+'</div><div class="si-name">'+item.name+'</div><div class="si-desc">'+item.desc+'</div><span class="si-cost">'+item.cost+' XP</span>'+btn;
+      grid.appendChild(card);
+    });
+    grid.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",()=>buyItem(b.getAttribute("data-buy"))));
+    grid.querySelectorAll("[data-equip]").forEach(b=>b.addEventListener("click",()=>{state.gravityOn=!state.gravityOn;if(state.gravityOn)awardBadge("down");save();render();}));
+    grid.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>openChess()));
+  }
+
+  function renderInventory(){
+    const grid=el("invGrid");grid.innerHTML="";
+    const owned=state.inventory.filter(id=>{const it=SHOP.find(s=>s.id===id);return it&&it.type!=="consume";});
+    if(!owned.length){grid.innerHTML='<p class="empty-note">'+U("invEmpty")+'</p>';return;}
+    owned.forEach(id=>{const it=SHOP.find(s=>s.id===id);const d=document.createElement("div");d.className="inv-item";d.innerHTML='<span class="ie">'+it.e+'</span>'+it.name;grid.appendChild(d);});
+  }
+
+  function renderBadges(){
+    const grid=el("badgeGrid");grid.innerHTML="";
+    if(state.prestigeMult>0){
+      const d=document.createElement("div");d.className="badge trophy";
+      d.innerHTML='<span class="b-emoji">🏆</span><div class="b-name">'+fmt(U("trophyName"),{n:state.prestigeMult})+'</div><div class="b-desc">'+fmt(U("trophyDesc"),{n:state.prestigeMult*10})+'</div>';
+      grid.appendChild(d);
+    }
+    BADGES.forEach(b=>{const got=state.badges.includes(b.id);const d=document.createElement("div");d.className="badge"+(got?"":" locked");d.innerHTML='<span class="b-emoji">'+(got?b.e:"🔒")+'</span><div class="b-name">'+(got?b.name:U("locked"))+'</div><div class="b-desc">'+b.desc+'</div>';grid.appendChild(d);});
+  }
+
+  /* ===================== TASK ACTIONS ===================== */
+  function freshIdx(pool,visKey){const used=state[visKey];const avail=pool.map((_,i)=>i).filter(i=>!used.includes(i));return avail.length?pick(avail):rnd(0,pool.length-1);}
+  function completeTask(diff,vk,idx,card,evt){
+    if(diff==="hard"){if(state.hardDate!==today()){state.hardDate=today();state.hardToday=0;}state.hardToday++;}
+    card.classList.add("leaving");
+    state[vk]=state[vk].map(v=>v===idx?freshIdx(POOLS[diff],vk):v);
+    toast(pick(COMPLETE_QUIPS));
+    gainXp(XP[diff],evt);
+    if(diff==="hard"&&state.inventory.includes("rock"))setTimeout(showRockAnecdote,700);
+    setTimeout(render,300);
+  }
+  function rerollTask(diff,vk,idx,card){
+    if(state.rerolls<=0)return;
+    state.rerolls--;
+    if(state.rerolls===0)state.rerollEmptyAt=Date.now();
+    state[vk]=state[vk].map(v=>v===idx?freshIdx(POOLS[diff],vk):v);
+    addShame(5);toast(pick(REROLL_QUIPS));
+    if(state.rerolls===0)awardBadge("couch");
+    save();card.classList.add("leaving");
+    setTimeout(render,300);
+  }
+
+  /* ===================== MYSTERY (unlimited) ===================== */
+  let curMystery=null;
+  function surpriseMe(){
+    curMystery=pick(MYSTERY);
+    el("mtEmoji").textContent=curMystery.e;el("mtText").textContent=curMystery.t;el("mtXp").textContent="+"+curMystery.xp+" XP";
+    const r=el("mysteryReveal");r.classList.remove("show");void r.offsetWidth;r.classList.add("show");
+  }
+  function claimMystery(evt){if(!curMystery)return;state.mysteryDone++;state.chickenStreak=0;gainXp(curMystery.xp,evt);el("mysteryReveal").classList.remove("show");curMystery=null;}
+  function chickenMystery(){state.chickenStreak++;addShame(4);if(state.chickenStreak>=10)awardBadge("chicken");save();toast(U("chickenToast"));surpriseMe();}
+
+  /* ===================== SHOP ===================== */
+  function buyItem(id){
+    const item=SHOP.find(s=>s.id===id);if(!item)return;
+    if(item.type==="flavor"||item.type==="equip"||item.type==="play"){if(state.inventory.includes(id))return;}
+    if(state.xp<item.cost){toast(U("notEnough"));return;}
+    state.xp-=item.cost;
+    // impulsive buyer tracking
+    const now=Date.now();state.buyTimes=state.buyTimes.filter(t=>now-t<60000);state.buyTimes.push(now);
+    if(state.buyTimes.length>=3)awardBadge("impulse");
+    if(item.type==="consume"){
+      if(id==="coffee"){state.coffeeUntil=Date.now()+300000;awardBadge("caffeine");toast(U("coffeeToast"));}
+      if(id==="bribe"){state.rerolls=REROLL_MAX;state.rerollEmptyAt=null;awardBadge("briber");toast(U("bribeToast"));}
+    }else{
+      state.inventory.push(id);
+      if(item.type==="equip"&&id==="gravity"){state.gravityOn=true;awardBadge("down");}
+      toast(fmt(U("acquired"),{name:item.name}));
+    }
+    awardBadge("spender");
+    save();render();checkBadges();
+  }
+
+  /* ===================== ROULETTE ===================== */
+  // 16 segments around the wheel; 2 rare lime, rest alternating red/black
+  const SEG=["red","black","red","lime","black","red","black","red","black","lime","red","black","red","black","red","black"];
+  const SEG_COL={red:"#e63950",black:"#1c1c28",lime:"#a3e635"};
+  let selColor=null,selBet=100,wheelRot=0,spinning=false;
+  function buildWheel(){
+    const n=SEG.length,a=360/n;let parts=[];
+    for(let i=0;i<n;i++)parts.push(SEG_COL[SEG[i]]+" "+(i*a)+"deg "+((i+1)*a)+"deg");
+    el("rouletteWheel").style.background="conic-gradient("+parts.join(",")+")";
+  }
+  function updateBetLabels(){
+    const amt=selBet==="all"?(state.xp+" ("+U("betAllShort")+")"):selBet;
+    const cn={red:U("nameRed"),black:U("nameBlack"),lime:U("nameLime")};
+    const c=selColor?cn[selColor]:U("pickColor");
+    el("amountLine").textContent=fmt(U("bettingLine"),{a:amt,c:c});
+  }
+  function spinRoulette(){
+    if(spinning)return;
+    if(!selColor){el("casinoMsg").textContent=U("casPick");return;}
+    let bet=selBet==="all"?state.xp:selBet;
+    if(state.xp<=0||bet<=0){el("casinoMsg").textContent=U("casinoBroke");return;}
+    if(bet>state.xp)bet=state.xp;
+    spinning=true;el("spinBtn").disabled=true;
+    state.gambles++;if(state.gambles>=5)awardBadge("gambler");
+    // weighted outcome: red 47%, black 47%, lime 6%
+    const rr=Math.random();const outcome=rr<0.47?"red":(rr<0.94?"black":"lime");
+    const matching=SEG.map((c,i)=>c===outcome?i:-1).filter(i=>i>=0);
+    const k=pick(matching),a=360/SEG.length;
+    const desiredMod=((-(k+0.5)*a)%360+360)%360;
+    let theta=wheelRot+360*5;
+    theta+=(((desiredMod-(theta%360))%360)+360)%360;
+    wheelRot=theta;
+    el("rouletteWheel").style.transform="rotate("+theta+"deg)";
+    el("casinoMsg").textContent=U("casSpin");
+    setTimeout(()=>{
+      const won=outcome===selColor;
+      const cn={red:U("nameRed"),black:U("nameBlack"),lime:U("nameLime")}[outcome];
+      if(won){
+        const gain=outcome==="lime"?bet*5:bet;
+        state.xp+=gain;
+        el("casinoMsg").textContent=fmt(outcome==="lime"?U("casLime"):U("casWon"),{n:gain,c:cn});
+        if(bet>=500)awardBadge("roller");confettiBurst(outcome==="lime"?120:60);
+      }else{
+        state.xp=Math.max(0,state.xp-bet);
+        el("casinoMsg").textContent=fmt(U("casLost"),{n:bet,c:cn});
+      }
+      spinning=false;el("spinBtn").disabled=false;save();render();updateBetLabels();checkBadges();
+    },3700);
+  }
+
+  /* ===================== PET ROCK ANECDOTES ===================== */
+  const ANECDOTES=[
+    "I have been sitting here for 4 billion years. You did one push-up. We are not the same.",
+    "Did you know? I once rolled 2 centimeters in 1995. Absolute thrill ride.",
+    "I don't have lungs, eyes, or a face, yet somehow I'm less tired than you.",
+    "My therapist says I have commitment issues. I've been in this exact spot my whole life.",
+    "Fun fact: I'm technically older than every decision you've ever regretted.",
+    "I watched a dust particle float by yesterday. Wildest day of my life.",
+    "People say 'dumb as a rock' like it's an insult. I have never paid rent. Who's dumb?",
+    "I tried meditation once. Turns out I'd already been doing it for a millennium.",
+    "Geology joke: I'm a little boulder than I look. ...I'll see myself out. Oh wait, I can't move.",
+    "I don't believe in horoscopes. I believe in sediment.",
+    "You completed a hard task. I supervised. We make a great team.",
+    "Secret between us: that 'pet' next door? A pebble. Total amateur.",
+    "I've never been bored a single day. That's the whole pitch, honestly.",
+    "I would clap for you but, as established, I am a rock.",
+    "One time a kid skipped me across a pond. Eleven bounces. I peaked early.",
+    "If you listen closely I have nothing to say. Soothing, isn't it?",
+    "Status update: still a rock. Thriving.",
+    "I outlasted three of your hobbies this month alone. No notes.",
+  ];
+  let rockTimer=null;
+  function showRockAnecdote(){
+    const b=el("rockBubble");el("rockText").textContent=pick(ANECDOTES);
+    b.classList.remove("show");void b.offsetWidth;b.classList.add("show");
+    clearTimeout(rockTimer);rockTimer=setTimeout(()=>b.classList.remove("show"),12000);
+  }
+
+  /* ===================== BADGES ===================== */
+  function checkBadges(){
+    const has=id=>state.badges.includes(id);const got=[];
+    const tu=(id,c)=>{if(!has(id)&&c){state.badges.push(id);got.push(id);}};
+    tu("first",state.lifetimeXp>0);
+    tu("cured",state.lastGoalDate!==null);
+    tu("royalty",state.streak>=5);
+    tu("streak3",state.streak>=3);
+    tu("legend",state.hardToday>=3);
+    tu("mystery",state.mysteryDone>=5);
+    tu("hoard",state.lifetimeXp>=5000);
+    tu("kaboom",levelOf(state.xp)>=3);
+    tu("broke",state.lifetimeXp>0&&state.xp===0);
+    if(got.length){let total=0;got.forEach(id=>total+=(BADGE_XP[id]||0));state.xp+=total;state.lifetimeXp+=total;state.dailyXp+=total;save();render();const f=got[0];showBadge(BADGES.find(b=>b.id===f),BADGE_XP[f]||0);}
+  }
+  function awardBadge(id){if(state.badges.includes(id))return;state.badges.push(id);const r=BADGE_XP[id]||0;if(r){state.xp+=r;state.lifetimeXp+=r;state.dailyXp+=r;}save();render();showBadge(BADGES.find(b=>b.id===id),r);}
+
+  /* ===================== PRESTIGE / NUKE ===================== */
+  function nuke(){
+    if(!confirm(U("nukeConfirm")))return;
+    state.prestigeMult+=1;
+    state.xp=0;state.lifetimeXp=0;state.dailyXp=0;state.celebrated=false;
+    state.inventory=[];state.coffeeUntil=0;state.gravityOn=false;state.streak=0;state.lastGoalDate=null;
+    state.rerolls=REROLL_MAX;state.rerollEmptyAt=null;
+    state.visEasy=pickN(EASY,VISIBLE);state.visNormal=pickN(NORMAL,VISIBLE);state.visHard=pickN(HARD,VISIBLE);
+    save();render();confettiBurst(120);
+    toast(fmt(U("nukeToast"),{n:state.prestigeMult*10}));
+  }
+
+  /* ===================== CHESS ===================== */
+  const PV={P:1,N:3,B:3,R:5,Q:9,K:1000};
+  const GLY={wP:"♙",wN:"♘",wB:"♗",wR:"♖",wQ:"♕",wK:"♔",bP:"♟",bN:"♞",bB:"♝",bR:"♜",bQ:"♛",bK:"♚"};
+  let board=null,sel=null,legalDests=[],chessOver=false,lastMove=null,lastCap=false;
+  function initBoard(){
+    board=[
+      ["bR","bN","bB","bQ","bK","bB","bN","bR"],
+      ["bP","bP","bP","bP","bP","bP","bP","bP"],
+      ["","","","","","","",""],["","","","","","","",""],
+      ["","","","","","","",""],["","","","","","","",""],
+      ["wP","wP","wP","wP","wP","wP","wP","wP"],
+      ["wR","wN","wB","wQ","wK","wB","wN","wR"]
+    ];
+  }
+  const inB=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+  function pieceMoves(r,c){
+    const p=board[r][c];if(!p)return[];const color=p[0],type=p[1];const out=[];
+    const enemy=t=>t&&t[0]!==color;const emptyOrEnemy=t=>!t||t[0]!==color;
+    if(type==="P"){
+      const dir=color==="w"?-1:1,start=color==="w"?6:1;
+      if(inB(r+dir,c)&&!board[r+dir][c]){out.push([r+dir,c]);if(r===start&&!board[r+2*dir][c])out.push([r+2*dir,c]);}
+      [[dir,-1],[dir,1]].forEach(([dr,dc])=>{if(inB(r+dr,c+dc)&&enemy(board[r+dr][c+dc]))out.push([r+dr,c+dc]);});
+    }else if(type==="N"){
+      [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>{if(inB(r+dr,c+dc)&&emptyOrEnemy(board[r+dr][c+dc]))out.push([r+dr,c+dc]);});
+    }else if(type==="K"){
+      [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dr,dc])=>{if(inB(r+dr,c+dc)&&emptyOrEnemy(board[r+dr][c+dc]))out.push([r+dr,c+dc]);});
+    }else{
+      let dirs=[];
+      if(type==="B"||type==="Q")dirs=dirs.concat([[-1,-1],[-1,1],[1,-1],[1,1]]);
+      if(type==="R"||type==="Q")dirs=dirs.concat([[-1,0],[1,0],[0,-1],[0,1]]);
+      dirs.forEach(([dr,dc])=>{let nr=r+dr,nc=c+dc;while(inB(nr,nc)){if(!board[nr][nc]){out.push([nr,nc]);}else{if(board[nr][nc][0]!==color)out.push([nr,nc]);break;}nr+=dr;nc+=dc;}});
+    }
+    return out;
+  }
+  function allMoves(color){const mv=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){if(board[r][c]&&board[r][c][0]===color)pieceMoves(r,c).forEach(([tr,tc])=>mv.push([r,c,tr,tc]));}return mv;}
+  function doMove(fr,fc,tr,tc){
+    const captured=board[tr][tc];let p=board[fr][fc];
+    if(p[1]==="P"&&(tr===0||tr===7))p=p[0]+"Q";
+    board[tr][tc]=p;board[fr][fc]="";
+    lastMove=[fr,fc,tr,tc];lastCap=!!captured;
+    return captured;
+  }
+  function renderBoard(){
+    const bd=el("board");bd.innerHTML="";
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+      const sq=document.createElement("div");
+      sq.className="sq "+((r+c)%2===0?"light":"dark");
+      if(lastMove){if(lastMove[0]===r&&lastMove[1]===c)sq.classList.add("from");if(lastMove[2]===r&&lastMove[3]===c)sq.classList.add("to");}
+      if(sel&&sel[0]===r&&sel[1]===c)sq.classList.add("sel");
+      if(legalDests.some(d=>d[0]===r&&d[1]===c)){sq.classList.add("move");if(board[r][c])sq.classList.add("cap");}
+      const p=board[r][c];
+      if(p){const moved=lastMove&&lastMove[2]===r&&lastMove[3]===c;sq.innerHTML='<span class="'+(p[0]==="w"?"wp":"bp")+(moved?" pop":"")+'">'+GLY[p]+'</span>';}
+      sq.addEventListener("click",()=>onSquare(r,c));
+      bd.appendChild(sq);
+    }
+    if(lastCap&&lastMove){const cell=bd.children[lastMove[2]*8+lastMove[3]];if(cell){cell.classList.add("flash");setTimeout(()=>cell.classList.remove("flash"),450);}lastCap=false;}
+  }
+  function onSquare(r,c){
+    if(chessOver)return;
+    const p=board[r][c];
+    if(sel){
+      if(legalDests.some(d=>d[0]===r&&d[1]===c)){
+        const cap=doMove(sel[0],sel[1],r,c);sel=null;legalDests=[];renderBoard();
+        if(cap==="bK"){endChess(true);return;}
+        el("chessStatus").textContent=U("chessThink2");
+        setTimeout(botMove,500);return;
+      }
+      sel=null;legalDests=[];
+    }
+    if(p&&p[0]==="w"){sel=[r,c];legalDests=pieceMoves(r,c);}
+    renderBoard();
+  }
+  function botMove(){
+    if(chessOver)return;
+    const moves=allMoves("b");
+    if(!moves.length){endChess(true);return;}
+    let best=null,bestVal=-1;
+    moves.forEach(m=>{const t=board[m[2]][m[3]];const v=t?PV[t[1]]:0;if(v>bestVal){bestVal=v;best=m;}});
+    const chosen=bestVal>0?best:pick(moves);
+    const cap=doMove(chosen[0],chosen[1],chosen[2],chosen[3]);
+    renderBoard();
+    if(cap==="wK"){endChess(false);return;}
+    el("chessStatus").textContent=U("chessMove2");
+  }
+  function openChess(){
+    if(Date.now()-state.chessLast<CHESS_COOLDOWN){toast(U("cooldownToast"));return;}
+    chessOver=false;sel=null;legalDests=[];lastMove=null;lastCap=false;initBoard();renderBoard();
+    const bd=el("board");bd.classList.remove("in");void bd.offsetWidth;bd.classList.add("in");
+    el("chessStatus").textContent=U("chessOpen");
+    el("chessOverlay").classList.add("show");
+  }
+  function endChess(won){
+    chessOver=true;state.chessLast=Date.now();save();
+    if(won){el("chessStatus").textContent=U("chessWin");awardBadge("chess");confettiBurst(80);gainXp(1000);}
+    else el("chessStatus").textContent=U("chessLoss");
+    setTimeout(()=>{el("chessOverlay").classList.remove("show");render();},won?1600:1400);
+  }
+
+  /* ===================== FX & MODALS ===================== */
+  function floatXp(x,y,amt,gain){const p=document.createElement("div");p.className="xp-pop "+(gain?"gain":"loss");p.textContent=(gain?"+":"−")+amt+" XP";p.style.left=(x-30)+"px";p.style.top=(y-20)+"px";document.body.appendChild(p);setTimeout(()=>p.remove(),1100);}
+  function toast(m){const tl=el("tagline");tl.textContent=m;tl.style.transform="scale(1.06)";setTimeout(()=>tl.style.transform="scale(1)",220);}
+  function confettiBurst(n){const cols=["#ff4fa3","#7b2ff7","#ffd23f","#22d3ee","#a3e635","#ff7a45"];for(let i=0;i<n;i++){const c=document.createElement("div");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=pick(cols);c.style.width=c.style.height=(8+Math.random()*8)+"px";c.style.animationDuration=(1.8+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.4)+"s";if(Math.random()>.5)c.style.borderRadius="50%";document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}}
+  function showLevelUp(l){const r=rankFor(l);el("luEmoji").textContent=r.emoji;el("luRank").textContent=U("lvlShort")+" "+l+" · "+r.title;el("luFlavor").textContent=r.flavor;el("levelOverlay").classList.add("show");confettiBurst(60);}
+  function showCelebration(){el("celebOverlay").classList.add("show");confettiBurst(120);}
+  function showBadge(b,reward){if(!b)return;el("buEmoji").textContent=b.e;el("buName").textContent=b.name;el("buDesc").textContent=b.desc+(reward?(" — "+fmt(U("badgeReward"),{n:reward})):"");el("badgeOverlay").classList.add("show");confettiBurst(40);}
+
+  /* ===================== EVENTS ===================== */
+  document.querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));ch.classList.add("active");activeFilter=ch.dataset.f;renderTasks();}));
+  el("surpriseBtn").addEventListener("click",surpriseMe);
+  el("mtClaim").addEventListener("click",e=>claimMystery(e));
+  el("mtChicken").addEventListener("click",chickenMystery);
+  el("luClose").addEventListener("click",()=>el("levelOverlay").classList.remove("show"));
+  el("celebClose").addEventListener("click",()=>el("celebOverlay").classList.remove("show"));
+  el("buClose").addEventListener("click",()=>el("badgeOverlay").classList.remove("show"));
+  el("chessResign").addEventListener("click",()=>endChess(false));
+  el("nukeBtn").addEventListener("click",nuke);
+  document.querySelectorAll(".colorbet").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".colorbet").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");selColor=b.dataset.color;updateBetLabels();}));
+  document.querySelectorAll(".bet").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".bet").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const v=b.dataset.bet;selBet=v==="all"?"all":parseInt(v,10);updateBetLabels();}));
+  el("spinBtn").addEventListener("click",spinRoulette);
+  el("rockX").addEventListener("click",()=>el("rockBubble").classList.remove("show"));
+  el("langBtn").addEventListener("click",e=>{e.stopPropagation();if(el("langMenu").classList.contains("show"))closeLangMenu();else openLangMenu();});
+  document.addEventListener("click",e=>{if(!el("langWrap").contains(e.target))closeLangMenu();});
+  el("resetBtn").addEventListener("click",()=>{if(confirm(U("resetConfirm"))){state=freshState();state.lang=LANG;save();render();toast(U("resetToast"));}});
+
+  /* ===================== TICK & BOOT ===================== */
+  function buildGoldFx(){
+    const c=el("goldFx");c.innerHTML="";const ems=["🪙","💰","✨","🌟","💛","👑","⭐"];
+    for(let i=0;i<16;i++){const s=document.createElement("span");s.className="gold-float";s.textContent=pick(ems);s.style.left=Math.random()*100+"vw";s.style.animationDuration=(6+Math.random()*7)+"s";s.style.animationDelay=(Math.random()*8)+"s";s.style.fontSize=(1.2+Math.random()*1.6)+"rem";c.appendChild(s);}
+  }
+  function tick(){
+    if(state.rerolls<=0&&state.rerollEmptyAt&&Date.now()-state.rerollEmptyAt>=REROLL_REGEN){state.rerolls=REROLL_MAX;state.rerollEmptyAt=null;save();render();}
+    else renderRerollPool();
+    renderBoosts();
+    document.body.classList.toggle("gold-mode",coffeeActive());
+    if(coffeeActive())el("multTag").textContent=U("multPrefix")+multiplier().toFixed(1)+(state.prestigeMult?" ("+fmt(U("prestigeLabel"),{n:state.prestigeMult})+")":"");
+  }
+  localize();buildLangMenu();applyStatic();document.documentElement.lang=LANG;
+  buildWheel();buildGoldFx();
+  el("tagline").textContent=pick(TAGLINES);
+  render();checkBadges();
+  setInterval(tick,1000);
+  setInterval(renderShop,15000);
+})();
+</script>
+</body>
+</html>
